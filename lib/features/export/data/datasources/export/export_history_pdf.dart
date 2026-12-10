@@ -10,7 +10,7 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
 class ExportHistoryPdf {
-  Future<Uint8List> generateBytes(String carNumber, List<CarHistory> history) async {
+  Future<Uint8List> generateBytes(String carNumber, List<CarHistory> history, {required String currency}) async {
     final pdf = pw.Document();
     final font = await _loadFont();
 
@@ -21,7 +21,7 @@ class ExportHistoryPdf {
           children: [
             pw.Text("${S.current.car_history} $carNumber", style: pw.TextStyle(font: font, fontSize: 18)),
             pw.SizedBox(height: 12),
-            ..._buildHistorySections(font, history),
+            ..._buildHistorySections(font, history, currency),
           ],
         ),
       ),
@@ -45,6 +45,8 @@ class ExportHistoryPdf {
     required String logoAssetPath,
     required bool includeFines,
     required PlateMarket plateMarket,
+    required String currency,
+    required String distanceUnit,
   }) async {
     final pdf = pw.Document();
     final font = await _loadFont();
@@ -95,7 +97,7 @@ class ExportHistoryPdf {
                   pw.Text(
                     [
                       if (carMake.isNotEmpty) carMake,
-                      "${S.current.current_mileage}: $mileage ${S.current.km}",
+                      "${S.current.current_mileage}: $mileage $distanceUnit",
                     ].join(' • '),
                     style: pw.TextStyle(font: font, fontSize: 12),
                   ),
@@ -104,7 +106,7 @@ class ExportHistoryPdf {
             ],
           ),
           pw.SizedBox(height: 12),
-          ..._buildHistorySections(font, history),
+          ..._buildHistorySections(font, history, currency),
           if (includeFines) ...[
             pw.SizedBox(height: 16),
             pw.Text(
@@ -253,7 +255,7 @@ class ExportHistoryPdf {
     return pw.Font.ttf(ttf);
   }
 
-  List<pw.Widget> _buildHistorySections(pw.Font font, List<CarHistory> history) {
+  List<pw.Widget> _buildHistorySections(pw.Font font, List<CarHistory> history, String currency) {
     final totalCost = history.fold<double>(0, (sum, h) => sum + h.cost);
 
     final Map<String, List<CarHistory>> groupedByMonth = {};
@@ -273,7 +275,7 @@ class ExportHistoryPdf {
         } catch (_) {
           parsed = DateFormat('dd.MM.yyyy').parse(h.date);
         }
-        final monthKey = DateFormat.yMMMM('uk').format(DateTime(parsed.year, parsed.month));
+        final monthKey = DateFormat.yMMMM(Intl.getCurrentLocale()).format(DateTime(parsed.year, parsed.month));
         groupedByMonth.putIfAbsent(monthKey, () => []).add(h);
       } else {
         groupedByMonth.putIfAbsent(h.date, () => []).add(h);
@@ -288,9 +290,9 @@ class ExportHistoryPdf {
         ),
         pw.SizedBox(height: 6),
         pw.Table.fromTextArray(
-          headers: [S.current.type, S.current.date, S.current.mileage, S.current.price],
+          headers: [S.current.type, S.current.date, S.current.mileage, '${S.current.price}, $currency'],
           data: [
-            ...entry.value.map((h) => [h.type, h.date, h.mileage.toString(), h.cost.toStringAsFixed(0)]),
+            ...entry.value.map((h) => [h.type, h.date, h.mileage > 0 ? h.mileage.toString() : '—', h.cost.toStringAsFixed(0)]),
             [
               "",
               "",
@@ -314,7 +316,7 @@ class ExportHistoryPdf {
         mainAxisAlignment: pw.MainAxisAlignment.end,
         children: [
           pw.Text(
-            "${S.current.total}: ${totalCost.toStringAsFixed(0)}",
+            "${S.current.total}: ${totalCost.toStringAsFixed(0)} $currency",
             style: pw.TextStyle(font: font, fontSize: 14, fontWeight: pw.FontWeight.bold),
           ),
         ],
