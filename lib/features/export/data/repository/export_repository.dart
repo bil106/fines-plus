@@ -15,14 +15,16 @@ abstract class ExportRepository {
 }
 
 class ExportRepositoryImpl implements ExportRepository {
-  List<CarHistory> convertEventsToCarHistory(List<EventModel> events) {
+  /// [convertAmount] brings an event's amount (stored in UAH) to the user's
+  /// currency, same as the history screen does.
+  List<CarHistory> convertEventsToCarHistory(List<EventModel> events, {double Function(double)? convertAmount}) {
     return events.map((e) {
       final mileageValue = int.tryParse(
             e.mileage.replaceAll(RegExp(r'[^0-9]'), ''),
           ) ??
           0;
 
-      final costValue = e.amount;
+      final costValue = convertAmount == null ? e.amount : convertAmount(e.amount);
 
       String typeDetail;
       if (e.category.name == "fuel") {
@@ -37,7 +39,7 @@ class ExportRepositoryImpl implements ExportRepository {
         type: typeDetail,
         date: DateFormat('yyyy-MM-dd').format(e.date),
         mileage: mileageValue,
-        cost: costValue.roundToDouble(),
+        cost: costValue,
       );
 
     }).toList();

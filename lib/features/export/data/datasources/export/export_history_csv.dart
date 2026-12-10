@@ -8,7 +8,7 @@ import 'package:fines_plus/features/analytics/data/models/car_history_model.dart
 import 'package:intl/intl.dart';
 
 class ExportHistoryCsv {
-  Future<Uint8List> generateBytes(String carNumber, List<CarHistory> history) async {
+  Future<Uint8List> generateBytes(String carNumber, List<CarHistory> history, {required String currency}) async {
     final totalCost = history.fold<double>(0, (sum, h) => sum + h.cost);
 
     final Map<String, List<CarHistory>> groupedByMonth = {};
@@ -24,7 +24,7 @@ class ExportHistoryCsv {
         final year = int.tryParse(parts[0]) ?? 0;
         final month = int.tryParse(parts[1]) ?? 1;
         final date = DateTime(year, month, 1);
-        final monthKey = DateFormat.yMMMM('uk').format(date);
+        final monthKey = DateFormat.yMMMM(Intl.getCurrentLocale()).format(date);
         groupedByMonth.putIfAbsent(monthKey, () => []).add(h);
       } else {
         groupedByMonth.putIfAbsent(h.date, () => []).add(h);
@@ -32,7 +32,7 @@ class ExportHistoryCsv {
     }
 
     final List<List<dynamic>> rows = [];
-    rows.add([S.current.type, S.current.date, S.current.mileage, S.current.price]);
+    rows.add([S.current.type, S.current.date, S.current.mileage, '${S.current.price}, $currency']);
 
     groupedByMonth.forEach((month, list) {
       rows.add([month, '', '', '']);

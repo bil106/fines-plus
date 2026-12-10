@@ -14,6 +14,7 @@ import 'package:fines_plus/features/export/data/datasources/export/export_histor
 import 'package:fines_plus/features/export/data/repository/export_repository.dart';
 import 'package:fines_plus/features/export/data/repository/injector.dart';
 import 'package:fines_plus/features/export/presentation/cubit/export_cubit.dart';
+import 'package:fines_plus/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -28,10 +29,11 @@ class ExportScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => ExportCubit(
+      create: (context) => ExportCubit(
         exportRepository: getIt<ExportRepositoryImpl>(),
         exportPdf: getIt<ExportHistoryPdf>(),
         exportCsv: getIt<ExportHistoryCsv>(),
+        settingsCubit: context.read<SettingsCubit>(),
       ),
       child: _ExportScreenView(history: history, carNumber: carNumber, onBack: onBack ?? () {}),
     );
