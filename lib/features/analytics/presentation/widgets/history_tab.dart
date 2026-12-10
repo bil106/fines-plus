@@ -14,7 +14,10 @@ import 'package:intl/intl.dart';
 class HistoryTab extends StatelessWidget {
   final List<EventModel> events;
 
-  const HistoryTab({super.key, required this.events});
+  /// Shows a delete action on records that have an id; omitted = read-only.
+  final void Function(EventModel event)? onDelete;
+
+  const HistoryTab({super.key, required this.events, this.onDelete});
 
   @override
   Widget build(BuildContext context) {
@@ -77,6 +80,7 @@ class HistoryTab extends StatelessWidget {
                   customIcon: event.customIcon,
                   date: displayDate(context, event.date),
                   title: event.title,
+                  onDelete: onDelete == null || event.id == null ? null : () => onDelete!(event),
                   subtitle: '',
                   amount: convertedAmount,
                   currencyLabel: currencyLabel,

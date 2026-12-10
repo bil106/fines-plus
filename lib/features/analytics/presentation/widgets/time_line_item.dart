@@ -1,3 +1,4 @@
+import 'package:core_localization/generated/l10n.dart';
 import 'package:design_system/colors/app_colors.dart';
 import 'package:design_system/constants/app_borders.dart';
 import 'package:design_system/constants/app_spacers.dart';
@@ -15,6 +16,9 @@ class TimelineItem extends StatelessWidget {
   final String mileage;
   final String currencyLabel;
 
+  /// Adds a ⋮ menu with "Delete" next to the date when set.
+  final VoidCallback? onDelete;
+
   const TimelineItem({
     super.key,
     required this.icon,
@@ -26,6 +30,7 @@ class TimelineItem extends StatelessWidget {
     required this.amount,
     required this.mileage,
     required this.currencyLabel,
+    this.onDelete,
   });
 
   @override
@@ -65,15 +70,38 @@ class TimelineItem extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Align(
-                    alignment: Alignment.topRight,
-                    child: Text(
-                      date,
-                      style: textTheme.bodySmall?.copyWith(
-                        fontSize: 12,
-                        color: AppColors.textSecondary,
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      Text(
+                        date,
+                        style: textTheme.bodySmall?.copyWith(
+                          fontSize: 12,
+                          color: AppColors.textSecondary,
+                        ),
                       ),
-                    ),
+                      if (onDelete != null)
+                        SizedBox(
+                          width: 28,
+                          height: 20,
+                          child: PopupMenuButton<String>(
+                            tooltip: MaterialLocalizations.of(context).showMenuTooltip,
+                            padding: EdgeInsets.zero,
+                            iconSize: 18,
+                            icon: const Icon(Icons.more_vert, color: AppColors.grey700),
+                            onSelected: (_) => onDelete!(),
+                            itemBuilder: (_) => [
+                              PopupMenuItem(
+                                value: 'delete',
+                                child: Text(
+                                  S.of(context).delete,
+                                  style: const TextStyle(color: AppColors.red),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                    ],
                   ),
                   if (subtitle.isNotEmpty)
                     Text(
