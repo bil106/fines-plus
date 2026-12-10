@@ -159,12 +159,10 @@ class GarageScreen extends StatelessWidget {
                   key: ValueKey(car.carId),
                   car: car,
                   isActive: isActive,
-                  onSwitch: isActive
-                      ? null
-                      : () => runOrShowError(
-                          context,
-                          () => context.read<GarageCubit>().switchTo(car),
-                        ),
+                  onOpen: () => runOrShowError(context, () async {
+                    if (!isActive) await context.read<GarageCubit>().switchTo(car);
+                    onBack?.call();
+                  }),
                   onEdit: () async {
                     final result = await showCarFormSheet(
                       context,
@@ -201,7 +199,7 @@ const _plateMaxWidth = 110.0;
 class _CarCard extends StatelessWidget {
   final CarInfoModel car;
   final bool isActive;
-  final VoidCallback? onSwitch;
+  final VoidCallback onOpen;
   final VoidCallback onEdit;
   final VoidCallback onDelete;
 
@@ -209,7 +207,7 @@ class _CarCard extends StatelessWidget {
     super.key,
     required this.car,
     required this.isActive,
-    required this.onSwitch,
+    required this.onOpen,
     required this.onEdit,
     required this.onDelete,
   });
@@ -227,8 +225,7 @@ class _CarCard extends StatelessWidget {
         ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
-          onTap: onEdit,
-          onLongPress: onSwitch,
+          onTap: onOpen,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
             child: Column(
@@ -285,6 +282,22 @@ class _CarCard extends StatelessWidget {
                           ),
                         ),
                       ),
+                    PopupMenuButton<String>(
+                      tooltip: MaterialLocalizations.of(context).showMenuTooltip,
+                      padding: EdgeInsets.zero,
+                      icon: const Icon(Icons.more_vert, color: AppColors.grey700),
+                      onSelected: (action) => action == 'edit' ? onEdit() : onDelete(),
+                      itemBuilder: (_) => [
+                        PopupMenuItem(value: 'edit', child: Text(S.of(context).edit)),
+                        PopupMenuItem(
+                          value: 'delete',
+                          child: Text(
+                            S.of(context).delete,
+                            style: const TextStyle(color: AppColors.red),
+                          ),
+                        ),
+                      ],
+                    ),
                   ],
                 ),
                 CarMileageAndStatus(
