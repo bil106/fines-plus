@@ -727,5 +727,8 @@
   "paywall_contains_ads": "Con anuncios",
   "insurance_add_policy": "Añadir seguro",
   "insurance_edit_policy": "Editar seguro",
-  "insurance_delete_confirm": "¿Eliminar esta póliza?"
+  "insurance_delete_confirm": "¿Eliminar esta póliza?",
+  "search_address_hint": "Buscar dirección",
+  "nothing_found": "No se encontró nada",
+  "pick_place_hint": "Toca el mapa o un taller, o busca una dirección"
 }

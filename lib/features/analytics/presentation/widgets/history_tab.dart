@@ -85,6 +85,7 @@ class HistoryTab extends StatelessWidget {
                   amount: convertedAmount,
                   currencyLabel: currencyLabel,
                   mileage: event.mileage,
+                  place: event.place,
                 );
               }),
             ],

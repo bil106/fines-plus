@@ -36,7 +36,7 @@ class ExportHistoryCsv {
 
     groupedByMonth.forEach((month, list) {
       rows.add([month, '', '', '']);
-      rows.addAll(list.map((h) => [h.type, h.date, h.mileage, h.cost.toStringAsFixed(0)]));
+      rows.addAll(list.map((h) => [h.place == null ? h.type : '${h.type} — ${h.place}', h.date, h.mileage, h.cost.toStringAsFixed(0)]));
       final monthTotal = list.fold<double>(0, (sum, h) => sum + h.cost);
       rows.add(['', '', S.current.amount_month, monthTotal.toStringAsFixed(0)]);
     });

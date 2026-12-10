@@ -35,6 +35,10 @@ class Expense {
   /// Registry page for the policy, from its QR code.
   final String? insurancePolicyUrl;
 
+  /// Service/tuning only: where the work was done - the station's name and
+  /// address, or an address picked on the map.
+  final String? place;
+
   Expense({
     this.id,
     required this.date,
@@ -53,6 +57,7 @@ class Expense {
     this.insurancePolicyNumber,
     this.insuranceValidTo,
     this.insurancePolicyUrl,
+    this.place,
   });
 
   /// Firestore-specific serialization
@@ -72,6 +77,7 @@ Map<String, dynamic> toFirestore({bool isNew = false}) {
       'insurancePolicyNumber': insurancePolicyNumber,
       'insuranceValidTo': insuranceValidTo == null ? null : Timestamp.fromDate(insuranceValidTo!),
       'insurancePolicyUrl': insurancePolicyUrl,
+      'place': place,
       if (isNew) 'createdAt': FieldValue.serverTimestamp(),
       'updatedAt': FieldValue.serverTimestamp(),
     };
@@ -126,6 +132,7 @@ Map<String, dynamic> toFirestore({bool isNew = false}) {
       insurancePolicyNumber: json['insurancePolicyNumber'] as String?,
       insuranceValidTo: json['insuranceValidTo'] is Timestamp ? (json['insuranceValidTo'] as Timestamp).toDate() : null,
       insurancePolicyUrl: json['insurancePolicyUrl'] as String?,
+      place: json['place'] as String?,
     );
   }
 

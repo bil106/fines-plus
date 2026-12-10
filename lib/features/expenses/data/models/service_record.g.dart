@@ -14,6 +14,7 @@ ServiceRecord _$ServiceRecordFromJson(Map<String, dynamic> json) =>
       date: json['date'] as String,
       mileage: (json['mileage'] as num).toInt(),
       currency: json['currency'] as String,
+      place: json['place'] as String?,
     );
 
 Map<String, dynamic> _$ServiceRecordToJson(ServiceRecord instance) =>
@@ -24,4 +25,5 @@ Map<String, dynamic> _$ServiceRecordToJson(ServiceRecord instance) =>
       'date': instance.date,
       'mileage': instance.mileage,
       'currency': instance.currency,
+      'place': instance.place,
     };

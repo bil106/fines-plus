@@ -611,6 +611,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Aún no hay gastos",
     ),
     "not_auth": MessageLookupByLibrary.simpleMessage("No has iniciado sesión"),
+    "nothing_found": MessageLookupByLibrary.simpleMessage(
+      "No se encontró nada",
+    ),
     "notifications": MessageLookupByLibrary.simpleMessage("Notificaciones"),
     "odometer_scan_failed": MessageLookupByLibrary.simpleMessage(
       "No se pudo leer el kilometraje. Ingrésalo manualmente.",
@@ -695,6 +698,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "period_3_months": MessageLookupByLibrary.simpleMessage("3 meses"),
     "period_year": MessageLookupByLibrary.simpleMessage("año"),
     "periodicity": MessageLookupByLibrary.simpleMessage("Periodicidad:"),
+    "pick_place_hint": MessageLookupByLibrary.simpleMessage(
+      "Toca el mapa o un taller, o busca una dirección",
+    ),
     "planned_service_lead_reminder_body": m15,
     "planned_service_reminder_body": MessageLookupByLibrary.simpleMessage(
       "Tienes un servicio planeado. Agrega el costo cuando esté hecho.",
@@ -756,6 +762,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "save": MessageLookupByLibrary.simpleMessage("Guardar"),
     "schedule": MessageLookupByLibrary.simpleMessage("Agenda"),
     "search": MessageLookupByLibrary.simpleMessage("Buscar"),
+    "search_address_hint": MessageLookupByLibrary.simpleMessage(
+      "Buscar dirección",
+    ),
     "select_a_service": MessageLookupByLibrary.simpleMessage(
       "Selecciona un servicio",
     ),

@@ -292,7 +292,7 @@ class ExportHistoryPdf {
         pw.Table.fromTextArray(
           headers: [S.current.type, S.current.date, S.current.mileage, '${S.current.price}, $currency'],
           data: [
-            ...entry.value.map((h) => [h.type, h.date, h.mileage > 0 ? h.mileage.toString() : '—', h.cost.toStringAsFixed(0)]),
+            ...entry.value.map((h) => [h.place == null ? h.type : '${h.type}\n${h.place}', h.date, h.mileage > 0 ? h.mileage.toString() : '—', h.cost.toStringAsFixed(0)]),
             [
               "",
               "",

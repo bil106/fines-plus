@@ -18,6 +18,9 @@ class ServiceRecord {
   final int mileage;
   final String currency; 
 
+  /// Where the service was done (station name and address), if picked.
+  final String? place;
+
   ServiceRecord({
     this.id,
     required this.serviceName,
@@ -25,6 +28,7 @@ class ServiceRecord {
     required this.date,
     required this.mileage,
     required this.currency, 
+    this.place,
   });
 
 
@@ -44,6 +48,7 @@ class ServiceRecord {
       date: formattedDate,
       mileage: expense.mileage ?? 0,
       currency: expense.currency.isNotEmpty ? expense.currency : "UAH", 
+      place: expense.place,
     );
   }
 
@@ -65,6 +70,7 @@ class ServiceRecord {
       ownerId: ownerId,
       comment: serviceName,
       currency: currency, 
+      place: place,
     );
   }
 }

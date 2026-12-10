@@ -659,5 +659,8 @@
   "paywall_contains_ads": "Contains ads",
   "insurance_add_policy": "Add insurance",
   "insurance_edit_policy": "Edit insurance",
-  "insurance_delete_confirm": "Delete this policy?"
+  "insurance_delete_confirm": "Delete this policy?",
+  "search_address_hint": "Search address",
+  "nothing_found": "Nothing found",
+  "pick_place_hint": "Tap the map or a station, or search an address"
 }

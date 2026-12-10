@@ -9,7 +9,10 @@ class CarHistory {
   final int mileage;
   final double cost;
 
-  CarHistory({required this.type, required this.date, required this.mileage, required this.cost});
+  /// Where a service/tuning was done, if known.
+  final String? place;
+
+  CarHistory({required this.type, required this.date, required this.mileage, required this.cost, this.place});
 
   factory CarHistory.fromJson(Map<String, dynamic> json) => _$CarHistoryFromJson(json);
 

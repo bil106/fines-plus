@@ -13,6 +13,9 @@ class TuningRecord {
   final int mileage;
   final String currency; 
 
+  /// Where the work was done (station name and address), if picked.
+  final String? place;
+
   TuningRecord({
     this.id,
     required this.tuningName,
@@ -20,6 +23,7 @@ class TuningRecord {
     required this.date,
     required this.mileage,
     required this.currency,
+    this.place,
   });
 
   
@@ -36,6 +40,7 @@ class TuningRecord {
       date: expense.date,
       mileage: expense.mileage ?? 0,
       currency: expense.currency.isNotEmpty ? expense.currency : "UAH", 
+      place: expense.place,
     );
   }
 
@@ -49,5 +54,6 @@ class TuningRecord {
     comment: tuningName,
     ownerId: ownerId,
     currency: currency, 
+    place: place,
   );
 }

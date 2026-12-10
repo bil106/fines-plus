@@ -30,6 +30,7 @@ Expense _$ExpenseFromJson(Map<String, dynamic> json) => Expense(
       ? null
       : DateTime.parse(json['insuranceValidTo'] as String),
   insurancePolicyUrl: json['insurancePolicyUrl'] as String?,
+  place: json['place'] as String?,
 );
 
 Map<String, dynamic> _$ExpenseToJson(Expense instance) => <String, dynamic>{
@@ -50,6 +51,7 @@ Map<String, dynamic> _$ExpenseToJson(Expense instance) => <String, dynamic>{
   'insurancePolicyNumber': instance.insurancePolicyNumber,
   'insuranceValidTo': instance.insuranceValidTo?.toIso8601String(),
   'insurancePolicyUrl': instance.insurancePolicyUrl,
+  'place': instance.place,
 };
 
 const _$ExpenseCategoryEnumMap = {

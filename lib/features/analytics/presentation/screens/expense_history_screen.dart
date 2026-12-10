@@ -136,6 +136,7 @@ List<EventModel> _buildEvents(BuildContext context, MaintenanceState state) {
         iconColorValue: AppColors.catService.toARGB32(),
         category: ExpenseCategory.service,
         id: r.id,
+        place: r.place,
       ),
     for (final r in state.tuningRecords)
       EventModel(
@@ -147,6 +148,7 @@ List<EventModel> _buildEvents(BuildContext context, MaintenanceState state) {
         iconColorValue: AppColors.catTuning.toARGB32(),
         category: ExpenseCategory.tuning,
         id: r.id,
+        place: r.place,
         customIcon: Image.asset(
           'assets/icons/tuning.jpg',
           height: 24,

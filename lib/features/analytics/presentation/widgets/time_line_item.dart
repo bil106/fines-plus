@@ -19,6 +19,9 @@ class TimelineItem extends StatelessWidget {
   /// Adds a ⋮ menu with "Delete" next to the date when set.
   final VoidCallback? onDelete;
 
+  /// Where a service/tuning was done, shown under the title when set.
+  final String? place;
+
   const TimelineItem({
     super.key,
     required this.icon,
@@ -31,6 +34,7 @@ class TimelineItem extends StatelessWidget {
     required this.mileage,
     required this.currencyLabel,
     this.onDelete,
+    this.place,
   });
 
   @override
@@ -118,6 +122,24 @@ class TimelineItem extends StatelessWidget {
                       color: AppColors.ink,
                     ),
                   ),
+                  if (place != null && place!.isNotEmpty) ...[
+                    AppSpacers.verticalXSmall,
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Icon(Icons.place_outlined, size: 14, color: AppColors.textSecondary),
+                        AppSpacers.horizontalXSmall,
+                        Expanded(
+                          child: Text(
+                            place!,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: textTheme.bodySmall?.copyWith(color: AppColors.textSecondary),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
                   AppSpacers.verticalSmallMedium,
                   Row(
                     children: [

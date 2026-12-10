@@ -107,6 +107,7 @@ class AnalyticsScreenViewState extends State<_AnalyticsScreenView> with SingleTi
             iconCodePoint: Icons.build.codePoint,
             iconColorValue: AppColors.catService.value,
             category: ExpenseCategory.service,
+            place: record.place,
           );
         }),
       );
@@ -147,6 +148,7 @@ class AnalyticsScreenViewState extends State<_AnalyticsScreenView> with SingleTi
             iconCodePoint: Icons.build_circle.codePoint,
             iconColorValue: AppColors.catTuning.value,
             category: ExpenseCategory.tuning,
+            place: record.place,
             customIcon: Image.asset('assets/icons/tuning.jpg', height: 24, width: 24),
           );
         }),

@@ -40,6 +40,7 @@ class ExportRepositoryImpl implements ExportRepository {
         date: DateFormat('yyyy-MM-dd').format(e.date),
         mileage: mileageValue,
         cost: costValue,
+        place: e.place,
       );
 
     }).toList();

@@ -13,6 +13,7 @@ TuningRecord _$TuningRecordFromJson(Map<String, dynamic> json) => TuningRecord(
   date: DateTime.parse(json['date'] as String),
   mileage: (json['mileage'] as num).toInt(),
   currency: json['currency'] as String,
+  place: json['place'] as String?,
 );
 
 Map<String, dynamic> _$TuningRecordToJson(TuningRecord instance) =>
@@ -23,4 +24,5 @@ Map<String, dynamic> _$TuningRecordToJson(TuningRecord instance) =>
       'date': instance.date.toIso8601String(),
       'mileage': instance.mileage,
       'currency': instance.currency,
+      'place': instance.place,
     };

@@ -81,6 +81,9 @@ class ServiceScreenState extends State<ServiceScreen>
   final _mileageFocusNode = FocusNode();
   DateTime selectedDate = DateTime.now();
   List<Map<String, dynamic>> _stations = [];
+
+  /// Where the service is done, picked on the map; saved with the records.
+  String? _place;
   LatLng? _currentPosition;
   bool _loadingStations = true;
   bool _locationUnavailable = false;
@@ -212,17 +215,19 @@ class ServiceScreenState extends State<ServiceScreen>
       stations: _stations,
     );
     if (station == null || !mounted) return;
-    await Navigator.of(context).push(
-      MaterialPageRoute<void>(
+    final place = await Navigator.of(context).push(
+      MaterialPageRoute<String>(
         builder: (_) => ServiceMapScreen(
           focusPosition: LatLng(
             (station['lat'] as num).toDouble(),
             (station['lng'] as num).toDouble(),
           ),
           focusName: station['name'] as String,
+          focusAddress: station['vicinity'] as String?,
         ),
       ),
     );
+    if (place != null && mounted) setState(() => _place = place);
   }
 
   @override
@@ -334,7 +339,9 @@ class ServiceScreenState extends State<ServiceScreen>
   Widget _buildStationCard() {
     final station = _stations.isEmpty ? null : _stations.first;
     final s = S.of(context);
-    final title = _locationUnavailable
+    final title = _place != null
+        ? _place!
+        : _locationUnavailable
         ? s.service_location_unavailable
         : _stationLoadFailed
         ? s.service_load_failed
@@ -390,14 +397,16 @@ class ServiceScreenState extends State<ServiceScreen>
                               color: AppColors.ink,
                             ),
                           ),
-                          const SizedBox(height: 2),
-                          Text(
-                            _stationDistanceLabel(station),
-                            style: const TextStyle(
-                              fontSize: 12,
-                              color: AppColors.textSecondary,
+                          if (_place == null) ...[
+                            const SizedBox(height: 2),
+                            Text(
+                              _stationDistanceLabel(station),
+                              style: const TextStyle(
+                                fontSize: 12,
+                                color: AppColors.textSecondary,
+                              ),
                             ),
-                          ),
+                          ],
                         ],
                       ),
                     ),
@@ -610,6 +619,7 @@ class ServiceScreenState extends State<ServiceScreen>
                   0,
             ),
             currency: 'UAH',
+            place: _place,
           ),
         )
         .toList();

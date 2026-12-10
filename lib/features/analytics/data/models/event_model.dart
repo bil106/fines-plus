@@ -23,6 +23,10 @@ class EventModel {
   @JsonKey(includeFromJson: false, includeToJson: false)
   final String? id;
 
+  /// Service/tuning location, shown under the title and in exports.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  final String? place;
+
   EventModel({
     required this.date,
     required this.title,
@@ -33,6 +37,7 @@ class EventModel {
     required this.category,
     this.customIcon,
     this.id,
+    this.place,
   });
 
   factory EventModel.fromJson(Map<String, dynamic> json) => _$EventModelFromJson(json);
