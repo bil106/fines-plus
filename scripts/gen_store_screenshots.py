@@ -9,8 +9,8 @@ Reads  branding/<flavor>/store_slides.json   (headlines, per-screen top crop)
        assets/config/<flavor>.json            (primaryColorHex)
 Writes branding/<flavor>/screenshots/<lang>/NN_<file>.png  (1080x1920)
 
-The status bar / device bezel is cropped via "crop_top" and optional "crop_x" /
-"crop_bottom" (pixels); a black bottom bar is detected automatically. Needs Pillow.
+The status bar / device bezel is cropped via "crop_top" and optional "crop_x" (pixels per
+side, or [left, right]) / "crop_bottom"; a black bottom bar is detected automatically. Needs Pillow.
 """
 import json
 import os
@@ -49,7 +49,8 @@ def crop_screen(img, crop_top, crop_x, crop_bottom=0):
     bottom = height
     while bottom > height // 2 and sum(img.crop((0, bottom - 1, width, bottom)).resize((1, 1)).getpixel((0, 0))) < 90:
         bottom -= 1
-    return img.crop((crop_x, crop_top, width - crop_x, bottom - crop_bottom))
+    left, right = crop_x if isinstance(crop_x, list) else (crop_x, crop_x)
+    return img.crop((left, crop_top, width - right, bottom - crop_bottom))
 
 
 def gradient(base):
@@ -64,7 +65,7 @@ def gradient(base):
 
 def wrap(draw, text, font):
     lines, line = [], ""
-    for word in text.split():
+    for word in text.split(' '):  # not split(): it would break on non-breaking spaces too
         trial = f"{line} {word}".strip()
         if draw.textlength(trial, font=font) <= TITLE_MAX_W or not line:
             line = trial
@@ -78,14 +79,20 @@ def wrap(draw, text, font):
 def build(screen, title, base):
     canvas = gradient(base)
     draw = ImageDraw.Draw(canvas)
-    font = load_font(TITLE_SIZE)
-    lines = wrap(draw, title, font)
-    block = len(lines) * int(TITLE_SIZE * 1.18)
+    # Long headlines shrink until they fit in two lines above the phone.
+    size = TITLE_SIZE
+    while True:
+        font = load_font(size)
+        lines = wrap(draw, title, font)
+        if len(lines) <= 2 or size <= 56:
+            break
+        size -= 4
+    block = len(lines) * int(size * 1.18)
     y = (PHONE_TOP - block) // 2 + 20
     for line in lines:
         x = (W - draw.textlength(line, font=font)) // 2
         draw.text((x, y), line, font=font, fill="white")
-        y += int(TITLE_SIZE * 1.18)
+        y += int(size * 1.18)
 
     scale = PHONE_W / screen.width
     shot = screen.resize((PHONE_W, round(screen.height * scale)), Image.LANCZOS)
