@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:fines_plus/core/services/review_prompt_service.dart';
 import 'package:fines_plus/features/expenses/data/models/expense.dart';
 import 'package:fines_plus/features/expenses/data/repository/expense_repository.dart';
 import 'package:fines_plus/features/expenses/presentation/cubit/expenses_state.dart';
@@ -27,6 +28,7 @@ class ExpensesCubit extends Cubit<ExpensesState> {
     final docRef = await repository.addExpense(carNumber: carNumber, expense: expense);
 
     debugPrint('Expense added in Cubit: ${expense.toFirestore()} with ID: ${docRef.id}');
+    unawaited(ReviewPromptService.onExpenseSaved());
   }
 
   Future<void> update(String carNumber, String techPassport, String id, Map<String, dynamic> fields) async {
