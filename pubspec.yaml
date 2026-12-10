@@ -30,6 +30,7 @@ dependencies:
     path: packages/design_system 
   google_maps_flutter: ^2.13.1
   geolocator: ^14.0.2
+  geocoding: ^3.0.0
   flutter_bloc: ^9.1.1
   flutter_localizations:
     sdk: flutter

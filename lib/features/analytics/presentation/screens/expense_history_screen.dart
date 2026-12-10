@@ -8,6 +8,7 @@ import 'package:fines_plus/core/extensions/fuel_type.dart';
 import 'package:fines_plus/features/analytics/data/models/event_model.dart';
 import 'package:fines_plus/features/analytics/presentation/widgets/history_tab.dart';
 import 'package:fines_plus/features/expenses/data/models/expense_category.dart';
+import 'package:fines_plus/features/expenses/presentation/widgets/delete_expense_dialog.dart';
 import 'package:fines_plus/features/maintenance/presentation/cubit/maintenance_cubit.dart';
 import 'package:fines_plus/features/maintenance/presentation/cubit/maintenance_state.dart';
 import 'package:fines_plus/features/settings/presentation/cubit/settings_cubit.dart';
@@ -83,7 +84,10 @@ class ExpenseHistoryScreen extends StatelessWidget {
             top: false,
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: HistoryTab(events: events),
+              child: HistoryTab(
+                events: events,
+                onDelete: (event) => _confirmAndDelete(context, event),
+              ),
             ),
           ),
         );
@@ -120,6 +124,7 @@ List<EventModel> _buildEvents(BuildContext context, MaintenanceState state) {
         iconCodePoint: Icons.local_gas_station.codePoint,
         iconColorValue: AppColors.catFuel.toARGB32(),
         category: ExpenseCategory.fuel,
+        id: r.id,
       ),
     for (final r in state.serviceRecords)
       EventModel(
@@ -130,6 +135,8 @@ List<EventModel> _buildEvents(BuildContext context, MaintenanceState state) {
         iconCodePoint: Icons.build.codePoint,
         iconColorValue: AppColors.catService.toARGB32(),
         category: ExpenseCategory.service,
+        id: r.id,
+        place: r.place,
       ),
     for (final r in state.tuningRecords)
       EventModel(
@@ -140,6 +147,8 @@ List<EventModel> _buildEvents(BuildContext context, MaintenanceState state) {
         iconCodePoint: Icons.build_circle.codePoint,
         iconColorValue: AppColors.catTuning.toARGB32(),
         category: ExpenseCategory.tuning,
+        id: r.id,
+        place: r.place,
         customIcon: Image.asset(
           'assets/icons/tuning.jpg',
           height: 24,
@@ -155,6 +164,7 @@ List<EventModel> _buildEvents(BuildContext context, MaintenanceState state) {
         iconCodePoint: Icons.local_car_wash.codePoint,
         iconColorValue: AppColors.catCarWash.toARGB32(),
         category: ExpenseCategory.carWash,
+        id: r.id,
       ),
     for (final r in state.insuranceRecords)
       EventModel(
@@ -165,6 +175,7 @@ List<EventModel> _buildEvents(BuildContext context, MaintenanceState state) {
         iconCodePoint: Icons.gpp_good.codePoint,
         iconColorValue: AppColors.catInsurance.toARGB32(),
         category: ExpenseCategory.insurance,
+        id: r.id,
       ),
     for (final r in state.otherRecords)
       EventModel(
@@ -175,10 +186,27 @@ List<EventModel> _buildEvents(BuildContext context, MaintenanceState state) {
         iconCodePoint: Icons.more_horiz.codePoint,
         iconColorValue: AppColors.catOther.toARGB32(),
         category: ExpenseCategory.other,
+        id: r.id,
       ),
   ];
   events.sort((a, b) => b.date.compareTo(a.date));
   return events;
+}
+
+/// Asks for confirmation, then deletes this one expense record (Firestore and
+/// the local cache) through MaintenanceCubit; the list rebuilds from its state.
+Future<void> _confirmAndDelete(BuildContext context, EventModel event) async {
+  final id = event.id;
+  if (id == null) return;
+  final s = S.of(context);
+  final cubit = context.read<MaintenanceCubit>();
+  final confirmed = await DeleteExpenseDialog.confirmDelete(
+    context,
+    '${s.remove} «${event.title}»?',
+    s.cannot_be_undone,
+  );
+  if (!confirmed) return;
+  await cubit.deleteSingleExpense(event.category, id);
 }
 
 DateTime _parseDdMmYyyy(String value) {

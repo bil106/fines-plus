@@ -660,5 +660,8 @@
   "paywall_contains_ads": "З рекламою",
   "insurance_add_policy": "Додати страхування",
   "insurance_edit_policy": "Редагувати страхування",
-  "insurance_delete_confirm": "Видалити цю страховку?"
+  "insurance_delete_confirm": "Видалити цю страховку?",
+  "search_address_hint": "Пошук адреси",
+  "nothing_found": "Нічого не знайдено",
+  "pick_place_hint": "Торкніться карти, СТО або знайдіть адресу"
 }

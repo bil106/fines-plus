@@ -578,6 +578,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Ще немає жодної витрати",
     ),
     "not_auth": MessageLookupByLibrary.simpleMessage("Не авторизовані"),
+    "nothing_found": MessageLookupByLibrary.simpleMessage("Нічого не знайдено"),
     "notifications": MessageLookupByLibrary.simpleMessage("Сповіщення"),
     "odometer_scan_failed": MessageLookupByLibrary.simpleMessage(
       "Не вдалося розпізнати пробіг. Введіть його вручну.",
@@ -666,6 +667,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "period_3_months": MessageLookupByLibrary.simpleMessage("3 місяці"),
     "period_year": MessageLookupByLibrary.simpleMessage("рік"),
     "periodicity": MessageLookupByLibrary.simpleMessage("Періодичність:"),
+    "pick_place_hint": MessageLookupByLibrary.simpleMessage(
+      "Торкніться карти, СТО або знайдіть адресу",
+    ),
     "planned_service_lead_reminder_body": m15,
     "planned_service_reminder_body": MessageLookupByLibrary.simpleMessage(
       "Настав час запланованого ТО. Внесіть вартість після виконання.",
@@ -723,6 +727,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "save": MessageLookupByLibrary.simpleMessage("Зберегти"),
     "schedule": MessageLookupByLibrary.simpleMessage("Розклад"),
     "search": MessageLookupByLibrary.simpleMessage("Пошук"),
+    "search_address_hint": MessageLookupByLibrary.simpleMessage("Пошук адреси"),
     "select_a_service": MessageLookupByLibrary.simpleMessage(
       "Виберіть послугу",
     ),

@@ -29,6 +29,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:fines_plus/core/config/app_config.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
@@ -77,6 +78,9 @@ class TuningScreenState extends State<TuningScreen>
   LatLng? _currentPosition;
   List<Map<String, dynamic>> _nearbyStations = [];
   Map<String, dynamic>? _bestStation;
+
+  /// Where the work is done, picked on the map; saved with the records.
+  String? _place;
   bool _isLoadingBestStation = true;
   bool _locationUnavailable = false;
   bool _loadFailed = false;
@@ -197,9 +201,10 @@ class TuningScreenState extends State<TuningScreen>
   Future<void> retryLocation() => _initLocationAndService();
 
   Future<void> _loadNearbyStationsFrom(LatLng current) async {
+    final market = context.read<AppConfig>().market;
     _currentPosition = current;
     try {
-      final stations = await fetchNearbyServices(current, Env.mapApiKey);
+      final stations = await fetchNearbyServices(current, Env.mapApiKey, market: market);
       if (!mounted) return;
       setState(() {
         _nearbyStations = rankNearbyServices(stations, current);
@@ -225,17 +230,19 @@ class TuningScreenState extends State<TuningScreen>
       stations: _nearbyStations,
     );
     if (station == null || !mounted) return;
-    await Navigator.of(context).push(
-      MaterialPageRoute<void>(
+    final place = await Navigator.of(context).push(
+      MaterialPageRoute<String>(
         builder: (_) => ServiceMapScreen(
           focusPosition: LatLng(
             (station['lat'] as num).toDouble(),
             (station['lng'] as num).toDouble(),
           ),
           focusName: station['name'] as String,
+          focusAddress: station['vicinity'] as String?,
         ),
       ),
     );
+    if (place != null && mounted) setState(() => _place = place);
   }
 
   @override
@@ -310,7 +317,9 @@ class TuningScreenState extends State<TuningScreen>
 
   Widget _buildStationCard() {
     final s = S.of(context);
-    final title = _locationUnavailable
+    final title = _place != null
+        ? _place!
+        : _locationUnavailable
         ? s.service_location_unavailable
         : _loadFailed
         ? s.service_load_failed
@@ -362,8 +371,10 @@ class TuningScreenState extends State<TuningScreen>
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: AppColors.ink),
                           ),
-                          const SizedBox(height: 2),
-                          Text(_stationDistanceLabel(_bestStation), style: const TextStyle(fontSize: 12, color: AppColors.textSecondary)),
+                          if (_place == null) ...[
+                            const SizedBox(height: 2),
+                            Text(_stationDistanceLabel(_bestStation), style: const TextStyle(fontSize: 12, color: AppColors.textSecondary)),
+                          ],
                         ],
                       ),
                     ),
@@ -546,6 +557,7 @@ class TuningScreenState extends State<TuningScreen>
             date: selectedDate!,
             mileage: mileage,
             currency: 'UAH',
+            place: _place,
           ),
         )
         .toList();

@@ -4980,6 +4980,36 @@ class S {
       args: [],
     );
   }
+
+  /// `Search address`
+  String get search_address_hint {
+    return Intl.message(
+      'Search address',
+      name: 'search_address_hint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Nothing found`
+  String get nothing_found {
+    return Intl.message(
+      'Nothing found',
+      name: 'nothing_found',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Tap the map or a station, or search an address`
+  String get pick_place_hint {
+    return Intl.message(
+      'Tap the map or a station, or search an address',
+      name: 'pick_place_hint',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

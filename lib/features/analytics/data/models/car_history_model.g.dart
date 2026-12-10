@@ -11,6 +11,7 @@ CarHistory _$CarHistoryFromJson(Map<String, dynamic> json) => CarHistory(
   date: json['date'] as String,
   mileage: (json['mileage'] as num).toInt(),
   cost: (json['cost'] as num).toDouble(),
+  place: json['place'] as String?,
 );
 
 Map<String, dynamic> _$CarHistoryToJson(CarHistory instance) =>
@@ -19,4 +20,5 @@ Map<String, dynamic> _$CarHistoryToJson(CarHistory instance) =>
       'date': instance.date,
       'mileage': instance.mileage,
       'cost': instance.cost,
+      'place': instance.place,
     };

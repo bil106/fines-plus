@@ -24,6 +24,7 @@ import 'package:fines_plus/features/settings/presentation/cubit/unit_stream.dart
 import 'package:fines_plus/features/maintenance/presentation/mixins/location_prompt_mixin.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:fines_plus/core/config/app_config.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
@@ -80,6 +81,9 @@ class ServiceScreenState extends State<ServiceScreen>
   final _mileageFocusNode = FocusNode();
   DateTime selectedDate = DateTime.now();
   List<Map<String, dynamic>> _stations = [];
+
+  /// Where the service is done, picked on the map; saved with the records.
+  String? _place;
   LatLng? _currentPosition;
   bool _loadingStations = true;
   bool _locationUnavailable = false;
@@ -153,6 +157,7 @@ class ServiceScreenState extends State<ServiceScreen>
   }
 
   Future<void> _initLocationAndService() async {
+    final market = context.read<AppConfig>().market;
     setState(() {
       _loadingStations = true;
       _locationUnavailable = false;
@@ -182,6 +187,7 @@ class ServiceScreenState extends State<ServiceScreen>
       final stations = await fetchNearbyServices(
         current,
         Env.mapApiKey,
+        market: market,
       ).timeout(const Duration(seconds: 15));
       if (!mounted) return;
       setState(() {
@@ -209,17 +215,19 @@ class ServiceScreenState extends State<ServiceScreen>
       stations: _stations,
     );
     if (station == null || !mounted) return;
-    await Navigator.of(context).push(
-      MaterialPageRoute<void>(
+    final place = await Navigator.of(context).push(
+      MaterialPageRoute<String>(
         builder: (_) => ServiceMapScreen(
           focusPosition: LatLng(
             (station['lat'] as num).toDouble(),
             (station['lng'] as num).toDouble(),
           ),
           focusName: station['name'] as String,
+          focusAddress: station['vicinity'] as String?,
         ),
       ),
     );
+    if (place != null && mounted) setState(() => _place = place);
   }
 
   @override
@@ -331,7 +339,9 @@ class ServiceScreenState extends State<ServiceScreen>
   Widget _buildStationCard() {
     final station = _stations.isEmpty ? null : _stations.first;
     final s = S.of(context);
-    final title = _locationUnavailable
+    final title = _place != null
+        ? _place!
+        : _locationUnavailable
         ? s.service_location_unavailable
         : _stationLoadFailed
         ? s.service_load_failed
@@ -387,14 +397,16 @@ class ServiceScreenState extends State<ServiceScreen>
                               color: AppColors.ink,
                             ),
                           ),
-                          const SizedBox(height: 2),
-                          Text(
-                            _stationDistanceLabel(station),
-                            style: const TextStyle(
-                              fontSize: 12,
-                              color: AppColors.textSecondary,
+                          if (_place == null) ...[
+                            const SizedBox(height: 2),
+                            Text(
+                              _stationDistanceLabel(station),
+                              style: const TextStyle(
+                                fontSize: 12,
+                                color: AppColors.textSecondary,
+                              ),
                             ),
-                          ),
+                          ],
                         ],
                       ),
                     ),
@@ -607,6 +619,7 @@ class ServiceScreenState extends State<ServiceScreen>
                   0,
             ),
             currency: 'UAH',
+            place: _place,
           ),
         )
         .toList();

@@ -18,6 +18,15 @@ class EventModel {
   @JsonKey(ignore: true) 
   final Widget? customIcon;
 
+  /// Firestore id of the expense behind this event, so a single record can
+  /// be deleted from the history. Null for events not backed by one.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  final String? id;
+
+  /// Service/tuning location, shown under the title and in exports.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  final String? place;
+
   EventModel({
     required this.date,
     required this.title,
@@ -27,6 +36,8 @@ class EventModel {
     required this.iconColorValue,
     required this.category,
     this.customIcon,
+    this.id,
+    this.place,
   });
 
   factory EventModel.fromJson(Map<String, dynamic> json) => _$EventModelFromJson(json);
