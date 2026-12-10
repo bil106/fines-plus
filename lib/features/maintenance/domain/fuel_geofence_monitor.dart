@@ -16,6 +16,9 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 /// lightweight stand-in for "reconnected to the car after paying" — neither
 /// CarPlay nor Android Auto expose a way for a third-party app to detect
 /// that directly.
+///
+/// Not run on Android: the app only holds approximate location there (Google
+/// Play's minimum-scope location policy), far too coarse for these radii.
 class FuelGeofenceMonitor {
   final GasStationService _gasService;
   final PushHelper _pushHelper;
@@ -40,6 +43,7 @@ class FuelGeofenceMonitor {
   FuelGeofenceMonitor(this._gasService, this._pushHelper);
 
   Future<void> start() async {
+    if (defaultTargetPlatform == TargetPlatform.android) return;
     if (_positionSub != null) return;
 
     final serviceEnabled = await Geolocator.isLocationServiceEnabled();
