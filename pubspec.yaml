@@ -75,6 +75,7 @@ dependencies:
   flutter_screenutil: ^5.9.3
   package_info_plus: ^9.0.1
   firebase_storage: ^12.4.10
+  in_app_review: 2.0.12
 
  
  
