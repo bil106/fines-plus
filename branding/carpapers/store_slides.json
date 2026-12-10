@@ -1,0 +1,41 @@
+{
+  "en": [
+    {
+      "file": "home",
+      "title": "All your car expenses in one place",
+      "crop_top": 100,
+      "crop_x": 30
+    },
+    {
+      "file": "fuel",
+      "title": "Log a fill-up in seconds",
+      "crop_top": 440,
+      "crop_x": 36,
+      "crop_bottom": 30
+    },
+    {
+      "file": "history",
+      "title": "Your car's full history, always at hand",
+      "crop_top": 100,
+      "crop_x": 26
+    },
+    {
+      "file": "reminders",
+      "title": "Never miss service or insurance",
+      "crop_top": 100,
+      "crop_x": 44
+    },
+    {
+      "file": "buyer_report",
+      "title": "One-tap buyer's report when you sell",
+      "crop_top": 200,
+      "crop_x": 30
+    },
+    {
+      "file": "garage",
+      "title": "Every car in one garage",
+      "crop_top": 100,
+      "crop_x": 26
+    }
+  ]
+}
