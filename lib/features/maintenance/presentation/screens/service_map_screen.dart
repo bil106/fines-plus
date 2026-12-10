@@ -2,10 +2,12 @@ import 'package:design_system/widget/app_back_button.dart';
 import 'dart:convert';
 
 import 'package:core_localization/generated/l10n.dart';
+import 'package:fines_plus/core/config/app_config.dart';
 import '../../../../../env/env.dart';
 import 'package:fines_plus/features/maintenance/presentation/widgets/directions_fab.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:http/http.dart' as http;
@@ -46,6 +48,7 @@ class _ServiceMapScreenState extends State<ServiceMapScreen> {
   }
 
   Future<void> _getCurrentLocation() async {
+    final market = context.read<AppConfig>().market;
     try {
       final position = await Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.high);
       if (!mounted) return;
@@ -68,7 +71,7 @@ class _ServiceMapScreenState extends State<ServiceMapScreen> {
       }
 
      
-      final services = await fetchNearbyServices(current, _apiKey);
+      final services = await fetchNearbyServices(current, _apiKey, market: market);
       if (!mounted) return;
       setState(() {
         for (int i = 0; i < services.length; i++) {
@@ -148,13 +151,16 @@ class _ServiceMapScreenState extends State<ServiceMapScreen> {
     );
   }
 }
-Future<List<Map<String, dynamic>>> fetchNearbyServices(LatLng location, String apiKey) async {
+/// The Russian "автосервис" keyword narrows results for Ukraine only; in other
+/// markets it would filter out local, non-Cyrillic garages, so `car_repair`
+/// alone is used there.
+Future<List<Map<String, dynamic>>> fetchNearbyServices(LatLng location, String apiKey, {String market = 'UA'}) async {
   final url =
       'https://maps.googleapis.com/maps/api/place/nearbysearch/json'
       '?location=${location.latitude},${location.longitude}'
       '&radius=3000'
       '&type=car_repair'
-      '&keyword=автосервис'
+      '${market == 'UA' ? '&keyword=автосервис' : ''}'
       '&key=$apiKey';
 
   final response = await http.get(Uri.parse(url));

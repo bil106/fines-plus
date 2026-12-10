@@ -29,6 +29,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:fines_plus/core/config/app_config.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
@@ -197,9 +198,10 @@ class TuningScreenState extends State<TuningScreen>
   Future<void> retryLocation() => _initLocationAndService();
 
   Future<void> _loadNearbyStationsFrom(LatLng current) async {
+    final market = context.read<AppConfig>().market;
     _currentPosition = current;
     try {
-      final stations = await fetchNearbyServices(current, Env.mapApiKey);
+      final stations = await fetchNearbyServices(current, Env.mapApiKey, market: market);
       if (!mounted) return;
       setState(() {
         _nearbyStations = rankNearbyServices(stations, current);

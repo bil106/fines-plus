@@ -24,6 +24,7 @@ import 'package:fines_plus/features/settings/presentation/cubit/unit_stream.dart
 import 'package:fines_plus/features/maintenance/presentation/mixins/location_prompt_mixin.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:fines_plus/core/config/app_config.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
@@ -153,6 +154,7 @@ class ServiceScreenState extends State<ServiceScreen>
   }
 
   Future<void> _initLocationAndService() async {
+    final market = context.read<AppConfig>().market;
     setState(() {
       _loadingStations = true;
       _locationUnavailable = false;
@@ -182,6 +184,7 @@ class ServiceScreenState extends State<ServiceScreen>
       final stations = await fetchNearbyServices(
         current,
         Env.mapApiKey,
+        market: market,
       ).timeout(const Duration(seconds: 15));
       if (!mounted) return;
       setState(() {
