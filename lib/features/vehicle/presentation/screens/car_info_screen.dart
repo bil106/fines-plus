@@ -24,6 +24,9 @@ import 'package:flutter/material.dart';
 import 'package:core_utils/formatters/vehicle_formatters.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+/// Decode width for the 80dp car avatar (3x density), so a full-size photo isn't held in memory.
+const _avatarDecodeWidth = 240;
+
 @RoutePage()
 class CarInfoScreen extends StatelessWidget {
   final VoidCallback? onBack;
@@ -251,7 +254,9 @@ class _CarInfoViewState extends State<_CarInfoView> {
                             child: CircleAvatar(
                               radius: 40,
                               backgroundColor: AppColors.grey50,
-                              backgroundImage: _photoUrl.isNotEmpty ? NetworkImage(_photoUrl) : null,
+                              backgroundImage: _photoUrl.isNotEmpty
+                                  ? ResizeImage(NetworkImage(_photoUrl), width: _avatarDecodeWidth)
+                                  : null,
                               child: _isUploadingPhoto
                                   ? const CircularProgressIndicator(strokeWidth: 2)
                                   : (_photoUrl.isEmpty

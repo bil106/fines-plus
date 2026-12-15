@@ -196,6 +196,9 @@ class GarageScreen extends StatelessWidget {
 
 const _plateMaxWidth = 110.0;
 
+/// Decode width for the 80dp car avatar (3x density), so a full-size photo isn't held in memory.
+const _avatarDecodeWidth = 240;
+
 class _CarCard extends StatelessWidget {
   final CarInfoModel car;
   final bool isActive;
@@ -556,6 +559,7 @@ class Thumbnail extends StatelessWidget {
         photoUrl,
         width: size,
         height: size,
+        cacheWidth: (size * MediaQuery.devicePixelRatioOf(context)).round(),
         fit: BoxFit.cover,
         errorBuilder: (_, __, ___) => Icon(
           Icons.directions_car,
@@ -786,9 +790,15 @@ Future<Map<String, String>?> showCarFormSheet(
                                   radius: 40,
                                   backgroundColor: AppColors.neutreBlanc,
                                   backgroundImage: photoPath.isNotEmpty
-                                      ? FileImage(File(photoPath))
+                                      ? ResizeImage(
+                                          FileImage(File(photoPath)),
+                                          width: _avatarDecodeWidth,
+                                        )
                                       : photoUrl.isNotEmpty
-                                      ? NetworkImage(photoUrl)
+                                      ? ResizeImage(
+                                          NetworkImage(photoUrl),
+                                          width: _avatarDecodeWidth,
+                                        )
                                       : null,
                                   child: isUploadingPhoto
                                       ? const CircularProgressIndicator(

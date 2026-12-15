@@ -37,6 +37,7 @@ class HeroCarPhoto extends StatelessWidget {
         photoUrl,
         width: width,
         height: height,
+        cacheWidth: (width * MediaQuery.devicePixelRatioOf(context)).round(),
         fit: BoxFit.cover,
         errorBuilder: (_, __, ___) => _placeholder(),
       ),
