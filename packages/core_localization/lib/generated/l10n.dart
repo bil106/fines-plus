@@ -3536,6 +3536,16 @@ class S {
     );
   }
 
+  /// `Ad privacy settings`
+  String get ad_privacy_settings {
+    return Intl.message(
+      'Ad privacy settings',
+      name: 'ad_privacy_settings',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Privacy Policy`
   String get privacy_policy {
     return Intl.message(

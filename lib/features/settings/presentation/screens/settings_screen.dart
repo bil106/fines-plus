@@ -6,6 +6,7 @@ import 'package:design_system/constants/app_spacers.dart';
 import 'package:design_system/theme/app_brand_theme.dart';
 import 'package:design_system/widget/app_page_app_bar.dart';
 import 'package:design_system/widget/app_toggle_switch.dart';
+import 'package:fines_plus/core/services/ad_consent.dart';
 import 'package:fines_plus/app/router/app_router.dart';
 import 'package:fines_plus/core/config/app_config.dart';
 import 'package:fines_plus/env/env.dart';
@@ -41,12 +42,20 @@ class SettingsScreen extends StatefulWidget {
 class _SettingsScreenState extends State<SettingsScreen> {
   late bool pushNotifications = true;
   String _appVersion = '';
+  bool _adPrivacyRequired = false;
 
   @override
   void initState() {
     super.initState();
     _loadOldSettings();
     _loadAppVersion();
+    _loadAdPrivacy();
+  }
+
+  Future<void> _loadAdPrivacy() async {
+    final required = await AdConsent.privacyOptionsRequired();
+    if (!mounted) return;
+    setState(() => _adPrivacyRequired = required);
   }
 
   Future<void> _loadAppVersion() async {
@@ -409,6 +418,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         onTap: () => context
                             .findAncestorStateOfType<HomeScreenWrapperState>()
                             ?.openPage(HomePage.subscription),
+                      ),
+                      Divider(thickness: 1, height: 1, color: context.brandTheme.divider),
+                    ],
+                    if (_adPrivacyRequired) ...[
+                      _buildActionRow(
+                        title: S.of(context).ad_privacy_settings,
+                        onTap: AdConsent.showPrivacyOptions,
                       ),
                       Divider(thickness: 1, height: 1, color: context.brandTheme.divider),
                     ],

@@ -1,6 +1,7 @@
 import 'package:core_data/core_data.dart';
 import 'package:fines_plus/core/config/app_config.dart';
 import 'package:fines_plus/core/extensions/subscription_helper.dart';
+import 'package:fines_plus/core/services/ad_consent.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -43,7 +44,7 @@ class _AdBannerWidgetState extends State<AdBannerWidget> {
       _checkingSubscription = false;
     });
 
-    if (!adFree) {
+    if (!adFree && await AdConsent.canRequestAds() && mounted) {
       _loadBanner();
     }
   }
