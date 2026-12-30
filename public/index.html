@@ -1,89 +1,331 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Welcome to Firebase Hosting</title>
-
-    <!-- update the version number as needed -->
-    <script defer src="/__/firebase/12.6.0/firebase-app-compat.js"></script>
-    <!-- include only the Firebase features as you need -->
-    <script defer src="/__/firebase/12.6.0/firebase-auth-compat.js"></script>
-    <script defer src="/__/firebase/12.6.0/firebase-database-compat.js"></script>
-    <script defer src="/__/firebase/12.6.0/firebase-firestore-compat.js"></script>
-    <script defer src="/__/firebase/12.6.0/firebase-functions-compat.js"></script>
-    <script defer src="/__/firebase/12.6.0/firebase-messaging-compat.js"></script>
-    <script defer src="/__/firebase/12.6.0/firebase-storage-compat.js"></script>
-    <script defer src="/__/firebase/12.6.0/firebase-analytics-compat.js"></script>
-    <script defer src="/__/firebase/12.6.0/firebase-remote-config-compat.js"></script>
-    <script defer src="/__/firebase/12.6.0/firebase-performance-compat.js"></script>
-    <!-- 
-      initialize the SDK after all desired features are loaded, set useEmulator to false
-      to avoid connecting the SDK to running emulators.
-    -->
-    <script defer src="/__/firebase/init.js?useEmulator=true"></script>
-
-    <style media="screen">
-      body { background: #ECEFF1; color: rgba(0,0,0,0.87); font-family: Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 0; }
-      #message { background: white; max-width: 360px; margin: 100px auto 16px; padding: 32px 24px; border-radius: 3px; }
-      #message h2 { color: #ffa100; font-weight: bold; font-size: 16px; margin: 0 0 8px; }
-      #message h1 { font-size: 22px; font-weight: 300; color: rgba(0,0,0,0.6); margin: 0 0 16px;}
-      #message p { line-height: 140%; margin: 16px 0 24px; font-size: 14px; }
-      #message a { display: block; text-align: center; background: #039be5; text-transform: uppercase; text-decoration: none; color: white; padding: 16px; border-radius: 4px; }
-      #message, #message a { box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24); }
-      #load { color: rgba(0,0,0,0.4); text-align: center; font-size: 13px; }
-      @media (max-width: 600px) {
-        body, #message { margin-top: 0; background: white; box-shadow: none; }
-        body { border-top: 16px solid #ffa100; }
-      }
-    </style>
-  </head>
-  <body>
-    <div id="message">
-      <h2>Welcome</h2>
-      <h1>Firebase Hosting Setup Complete</h1>
-      <p>You're seeing this because you've successfully setup Firebase Hosting. Now it's time to go build something extraordinary!</p>
-      <a target="_blank" href="https://firebase.google.com/docs/hosting/">Open Hosting Documentation</a>
-    </div>
-    <p id="load">Firebase SDK Loading&hellip;</p>
-
-    <script>
-      document.addEventListener('DOMContentLoaded', function() {
-        const loadEl = document.querySelector('#load');
-        // // 🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥
-        // // The Firebase SDK is initialized and available here!
-        //
-        // firebase.auth().onAuthStateChanged(user => { });
-        // firebase.database().ref('/path/to/ref').on('value', snapshot => { });
-        // firebase.firestore().doc('/foo/bar').get().then(() => { });
-        // firebase.functions().httpsCallable('yourFunction')().then(() => { });
-        // firebase.messaging().requestPermission().then(() => { });
-        // firebase.storage().ref('/path/to/ref').getDownloadURL().then(() => { });
-        // firebase.analytics(); // call to activate
-        // firebase.analytics().logEvent('tutorial_completed');
-        // firebase.performance(); // call to activate
-        //
-        // // 🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥
-
-        try {
-          let app = firebase.app();
-          let features = [
-            'auth', 
-            'database', 
-            'firestore',
-            'functions',
-            'messaging', 
-            'storage', 
-            'analytics', 
-            'remoteConfig',
-            'performance',
-          ].filter(feature => typeof app[feature] === 'function');
-          loadEl.textContent = `Firebase SDK loaded with ${features.join(', ')}`;
-        } catch (e) {
-          console.error(e);
-          loadEl.textContent = 'Error loading the Firebase SDK, check the console.';
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fines+ | Контроль Автовитрат та Обслуговування</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Общие стили и сброс */
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            line-height: 1.6;
+            background-color: #f4f7f9;
         }
-      });
-    </script>
-  </body>
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Секция Hero (Головний екран) */
+        .hero {
+            background-color: #004d99;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .hero p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+        
+        /* Кнопки CTA */
+        .cta-buttons a {
+            display: inline-block;
+            text-decoration: none;
+            padding: 12px 25px;
+            margin: 10px;
+            border-radius: 5px;
+            font-weight: 700;
+            transition: background-color 0.3s;
+        }
+        .cta-primary {
+            background-color: #ff6f00;
+            color: white;
+            border: 2px solid #ff6f00;
+        }
+        .cta-primary:hover {
+            background-color: #e65100;
+        }
+        .cta-secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        .cta-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Общие стили для секций */
+        section {
+            padding: 60px 0;
+            text-align: center;
+        }
+        section h2 {
+            font-size: 2em;
+            color: #004d99;
+            margin-bottom: 40px;
+        }
+        
+        /* Преимущества/Функции */
+        .features-grid {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+        .feature-item {
+            width: 280px;
+            padding: 20px;
+            margin: 15px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            text-align: left;
+            transition: transform 0.3s;
+        }
+        .feature-item:hover {
+             transform: translateY(-5px);
+        }
+        .feature-item h3 {
+            color: #ff6f00;
+            margin-top: 0;
+        }
+        .feature-item img {
+            width: 100%;
+            max-height: 320px;
+            object-fit: cover;
+            object-position: top;
+            border-radius: 10px;
+            margin-bottom: 16px;
+            display: block;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Звіт для покупця */
+        .sell-report {
+            background-color: #fff8f0;
+            border-top: 3px solid #ff6f00;
+            border-bottom: 3px solid #ff6f00;
+        }
+        .sell-report p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: 1.1em;
+        }
+        .sell-report-layout {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            text-align: left;
+            flex-wrap: wrap;
+        }
+        .sell-report-layout .text-col {
+            max-width: 480px;
+        }
+        .sell-report-layout .text-col h2 {
+            text-align: left;
+            margin-bottom: 16px;
+        }
+        .sell-report-layout .text-col p {
+            margin: 0 0 20px;
+        }
+        .sell-report-layout .screenshot-col {
+            display: flex;
+            gap: 20px;
+        }
+        .sell-report-layout .screenshot-col img {
+            width: 200px;
+            border-radius: 20px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            display: block;
+        }
+        @media (max-width: 700px) {
+            .sell-report-layout { text-align: center; }
+            .sell-report-layout .text-col h2 { text-align: center; }
+        }
+        @media (max-width: 480px) {
+            .sell-report-layout .screenshot-col img { width: 42vw; }
+        }
+
+        /* Футер */
+        footer {
+            background-color: #222;
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            font-size: 0.9em;
+        }
+        footer a {
+            color: #ff6f00;
+            text-decoration: none;
+        }
+        
+        /* Медиа-запросы для мобильных устройств */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2em;
+            }
+            .features-grid {
+                flex-direction: column;
+                align-items: center;
+            }
+            .feature-item {
+                width: 90%;
+            }
+        }
+        
+        /* Добавление кнопки переключения языка */
+        .lang-switcher {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+        .lang-switcher a {
+            color: white;
+            text-decoration: none;
+            padding: 5px 10px;
+            border: 1px solid white;
+            border-radius: 5px;
+            margin-left: 5px;
+            transition: background-color 0.3s;
+        }
+        .lang-switcher a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .feature-item img { width: 100%; height: auto; max-height: none; object-fit: contain; border-radius: 10px; margin-bottom: 16px; display: block; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12); }
+        .features-grid { justify-content: center; }
+        .use-cases .features-grid .feature-item h3 { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    
+    <div class="lang-switcher">
+        <a href="en.html">English</a>
+        <a href="es.html">Español</a>
+    </div>
+
+    <header class="hero">
+        <div class="container">
+            <h1>Fines+: Повний контроль над витратами та обслуговуванням вашого автомобіля.</h1>
+            <p>Аналітика, штрафи, сервісні нагадування в одному додатку. Заощаджуйте час та кошти.</p>
+            <div class="cta-buttons">
+                <a href="https://play.google.com/store/apps/details?id=com.finesplus" class="cta-primary">Завантажити додаток</a>
+                <a href="#features" class="cta-secondary">Дізнатися більше</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="features" class="features">
+        <div class="container">
+            <h2>Ваші можливості з Fines+</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <img src="screenshot-home.png?v=20261230" alt="Головний екран" loading="lazy">
+                    <h3>🏠 Усе про авто на одному екрані</h3>
+                    <p>Пробіг, витрати за місяць, витрата пального, графік і останні операції.</p>
+                </div>
+                <div class="feature-item">
+                    <img src="screenshot-fuel.png?v=20261230" alt="Форма заправки" loading="lazy">
+                    <h3>⛽ Заправка</h3>
+                    <p>Дата, пробіг, тип пального та сума. Застосунок підказує АЗС поруч і дозволяє сканувати колонку камерою.</p>
+                </div>
+                <div class="feature-item">
+                    <img src="screenshot-service.png?v=20261230" alt="Форма ТО" loading="lazy">
+                    <h3>🔧 Технічне обслуговування</h3>
+                    <p>Виконані та заплановані роботи, їхня вартість і рекомендована СТО поруч.</p>
+                </div>
+                <div class="feature-item">
+                    <img src="screenshot-insurance.png?v=20261230" alt="Форма страхування" loading="lazy">
+                    <h3>🛡️ Страхування</h3>
+                    <p>Компанія, номер і термін дії поліса, вартість. Поліс можна додати скануванням QR-коду.</p>
+                </div>
+                <div class="feature-item">
+                    <img src="screenshot-expense.png?v=20261230" alt="Додавання витрати" loading="lazy">
+                    <h3>➕ Інші витрати</h3>
+                    <p>Автомийка, тюнінг, олива, батарея, шини — усе в кілька дотиків.</p>
+                </div>
+                <div class="feature-item">
+                    <img src="screenshot-schedule.png?v=20261230" alt="Сповіщення" loading="lazy">
+                    <h3>🔔 Сповіщення</h3>
+                    <p>Нагадування про планове ТО та закінчення страхового поліса.</p>
+                </div>
+                <div class="feature-item">
+                    <img src="screenshot-fines.png?v=20261230" alt="Перевірка штрафів" loading="lazy">
+                    <h3>🔍 Перевірка штрафів</h3>
+                    <p>Перевірка актуальних штрафів за номером авто та техпаспорта.</p>
+                </div>
+                <div class="feature-item">
+                    <img src="screenshot-garage.png?v=20261230" alt="Налаштування" loading="lazy">
+                    <h3>🚗 Гараж і налаштування</h3>
+                    <p>Ваші авто, мова, валюта та одиниці виміру.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="sell-report">
+        <div class="container">
+            <div class="sell-report-layout">
+                <div class="text-col">
+                    <h2>Продаєш авто? Передай всю історію обслуговування одним файлом</h2>
+                    <p>Fines+ формує звіт для покупця — PDF з логотипом застосунку, поточним пробігом, повною історією ТО та всіма перевіреними штрафами. Це підвищує довіру покупця і прискорює продаж.</p>
+                    <div class="cta-buttons">
+                        <a href="https://play.google.com/store/apps/details?id=com.finesplus" class="cta-primary">Спробувати безкоштовно</a>
+                    </div>
+                </div>
+                <div class="screenshot-col">
+                    <img src="screenshot-history.png?v=20261230" alt="Історія обслуговування авто у Fines+" loading="lazy">
+                    <img src="screenshot-export.png?v=20261230" alt="Звіт для покупця у Fines+" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="use-cases">
+        <div class="container">
+            <h2>Коли Fines+ стає в пригоді</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <h3>Щоденні поїздки</h3>
+                    <p>Записуйте заправки та бачте, скільки насправді коштує місяць за кермом.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Планове обслуговування</h3>
+                    <p>Заплануйте ТО заздалегідь — застосунок нагадає про нього.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Продаж авто</h3>
+                    <p>Передайте покупцю історію обслуговування одним PDF-файлом.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  <section class="final-cta">
+    <div class="container">
+        <h2>Готові взяти витрати на авто під повний контроль?</h2>
+        <div class="cta-buttons">
+            <a href="https://play.google.com/store/apps/details?id=com.finesplus" class="cta-primary">Завантажити Fines+ зараз!</a>
+        </div>
+    </div>
+</section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Fines+. Усі права захищені. | <a href="https://bil106.github.io/finesplus-privacy-policy/">Політика конфіденційності</a></p>
+        </div>
+    </footer>
+
+</body>
 </html>

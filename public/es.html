@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fines+ | Control de Gastos y Mantenimiento de Vehículos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* [ ... Общие стили и сброс ... ] */
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            line-height: 1.6;
+            background-color: #f4f7f9;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Sección Hero (Pantalla principal) */
+        .hero {
+            background-color: #004d99;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .hero p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+        
+        /* Botones CTA */
+        .cta-buttons a {
+            display: inline-block;
+            text-decoration: none;
+            padding: 12px 25px;
+            margin: 10px;
+            border-radius: 5px;
+            font-weight: 700;
+            transition: background-color 0.3s;
+        }
+        .cta-primary {
+            background-color: #ff6f00;
+            color: white;
+            border: 2px solid #ff6f00;
+        }
+        .cta-primary:hover {
+            background-color: #e65100;
+        }
+        .cta-secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        .cta-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Estilos generales para secciones */
+        section {
+            padding: 60px 0;
+            text-align: center;
+        }
+        section h2 {
+            font-size: 2em;
+            color: #004d99;
+            margin-bottom: 40px;
+        }
+        
+        /* Ventajas/Características */
+        .features-grid {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+        .feature-item {
+            width: 280px;
+            padding: 20px;
+            margin: 15px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            text-align: left;
+            transition: transform 0.3s;
+        }
+        .feature-item:hover {
+             transform: translateY(-5px);
+        }
+        .feature-item h3 {
+            color: #ff6f00;
+            margin-top: 0;
+        }
+
+        .sell-report {
+            background-color: #fff8f0;
+            border-top: 3px solid #ff6f00;
+            border-bottom: 3px solid #ff6f00;
+        }
+        .sell-report p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: 1.1em;
+        }
+
+        /* Pie de página */
+        footer {
+            background-color: #222;
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            font-size: 0.9em;
+        }
+        footer a {
+            color: #ff6f00;
+            text-decoration: none;
+        }
+        
+        /* Media queries para móviles */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2em;
+            }
+            .features-grid {
+                flex-direction: column;
+                align-items: center;
+            }
+            .feature-item {
+                width: 90%;
+            }
+        }
+        
+        /* Añadir selector de idioma */
+        .lang-switcher {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+        .lang-switcher a {
+            color: white;
+            text-decoration: none;
+            padding: 5px 10px;
+            border: 1px solid white;
+            border-radius: 5px;
+            margin-left: 5px;
+            transition: background-color 0.3s;
+        }
+        .lang-switcher a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        .feature-item img { width: 100%; height: auto; max-height: none; object-fit: contain; border-radius: 10px; margin-bottom: 16px; display: block; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12); }
+        .features-grid { justify-content: center; }
+        .use-cases .features-grid .feature-item h3 { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    
+    <div class="lang-switcher">
+        <a href="index.html">Українська</a>
+        <a href="en.html">English</a>
+    </div>
+
+    <header class="hero">
+        <div class="container">
+            <h1>Fines+: Control total de los gastos y el mantenimiento de tu vehículo.</h1>
+            <p>Análisis, multas y recordatorios de servicio en una sola aplicación. Ahorra tiempo y dinero.</p>
+            <div class="cta-buttons">
+                <a href="https://play.google.com/store/apps/details?id=com.finesplus" class="cta-primary">Descargar Aplicación</a>
+                <a href="#features" class="cta-secondary">Saber Más</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="features" class="features">
+        <div class="container">
+            <h2>Sus posibilidades con Fines+</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <img src="screenshot-home.png?v=20261230" alt="Pantalla principal" loading="lazy">
+                    <h3>🏠 Su coche de un vistazo</h3>
+                    <p>Kilometraje, gasto del mes, consumo, gráfico y últimas operaciones.</p>
+                </div>
+                <div class="feature-item">
+                    <img src="screenshot-fuel.png?v=20261230" alt="Formulario de repostaje" loading="lazy">
+                    <h3>⛽ Repostaje</h3>
+                    <p>Fecha, kilometraje, tipo de combustible e importe. La aplicación sugiere una gasolinera cercana y permite escanear el surtidor con la cámara.</p>
+                </div>
+                <div class="feature-item">
+                    <img src="screenshot-service.png?v=20261230" alt="Formulario de mantenimiento" loading="lazy">
+                    <h3>🔧 Mantenimiento</h3>
+                    <p>Trabajos realizados y planificados, su coste y un taller recomendado cerca.</p>
+                </div>
+                <div class="feature-item">
+                    <img src="screenshot-insurance.png?v=20261230" alt="Formulario del seguro" loading="lazy">
+                    <h3>🛡️ Seguro</h3>
+                    <p>Compañía, número de póliza, vigencia y coste. La póliza se puede añadir escaneando su código QR.</p>
+                </div>
+                <div class="feature-item">
+                    <img src="screenshot-expense.png?v=20261230" alt="Añadir un gasto" loading="lazy">
+                    <h3>➕ Otros gastos</h3>
+                    <p>Lavado, tuning, aceite, batería, neumáticos: en pocos toques.</p>
+                </div>
+                <div class="feature-item">
+                    <img src="screenshot-schedule.png?v=20261230" alt="Recordatorios" loading="lazy">
+                    <h3>🔔 Recordatorios</h3>
+                    <p>Avisos de mantenimiento planificado y vencimiento del seguro.</p>
+                </div>
+                <div class="feature-item">
+                    <img src="screenshot-fines.png?v=20261230" alt="Consulta de multas" loading="lazy">
+                    <h3>🔍 Consulta de multas</h3>
+                    <p>Consulte las multas vigentes por matrícula y permiso de circulación.</p>
+                </div>
+                <div class="feature-item">
+                    <img src="screenshot-garage.png?v=20261230" alt="Ajustes" loading="lazy">
+                    <h3>🚗 Garaje y ajustes</h3>
+                    <p>Sus coches, idioma, moneda y unidades.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="sell-report">
+        <div class="container">
+            <h2>¿Vendes tu coche? Entrega todo el historial de mantenimiento en un archivo</h2>
+            <p>Fines+ genera un informe para el comprador — un PDF con el logo de la app, el kilometraje actual, el historial completo de mantenimiento y todas las multas verificadas. Esto genera confianza en el comprador y acelera la venta.</p>
+            <div class="cta-buttons">
+                <a href="https://play.google.com/store/apps/details?id=com.finesplus" class="cta-primary">Pruébalo Gratis</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="use-cases">
+        <div class="container">
+            <h2>Cuándo le ayuda Fines+</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <h3>Uso diario</h3>
+                    <p>Anote los repostajes y vea cuánto cuesta realmente un mes al volante.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Mantenimiento planificado</h3>
+                    <p>Programe la revisión y la aplicación se lo recordará.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Venta del coche</h3>
+                    <p>Entregue al comprador el historial en un solo archivo PDF.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<section class="final-cta">
+    <div class="container">
+        <h2>¿Listo para tomar el control total de los gastos de tu coche?</h2>
+        <div class="cta-buttons">
+            <a href="https://play.google.com/store/apps/details?id=com.finesplus" class="cta-primary">¡Descarga Fines+ ahora!</a>
+        </div>
+    </div>
+</section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Fines+. Todos los derechos reservados. | <a href="https://bil106.github.io/finesplus-privacy-policy/">Política de privacidad</a></p>
+        </div>
+    </footer>
+
+</body>
+</html>

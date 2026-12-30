@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fines+ | Control of Car Expenses and Maintenance</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* [ ... Стили CSS, как и в украинской версии ... ] */
+        /* Общие стили и сброс */
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            line-height: 1.6;
+            background-color: #f4f7f9;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Секция Hero (Главный экран) */
+        .hero {
+            background-color: #004d99;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .hero p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+        
+        /* Кнопки CTA */
+        .cta-buttons a {
+            display: inline-block;
+            text-decoration: none;
+            padding: 12px 25px;
+            margin: 10px;
+            border-radius: 5px;
+            font-weight: 700;
+            transition: background-color 0.3s;
+        }
+        .cta-primary {
+            background-color: #ff6f00;
+            color: white;
+            border: 2px solid #ff6f00;
+        }
+        .cta-primary:hover {
+            background-color: #e65100;
+        }
+        .cta-secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        .cta-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Общие стили для секций */
+        section {
+            padding: 60px 0;
+            text-align: center;
+        }
+        section h2 {
+            font-size: 2em;
+            color: #004d99;
+            margin-bottom: 40px;
+        }
+        
+        /* Преимущества/Функции */
+        .features-grid {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+        .feature-item {
+            width: 280px;
+            padding: 20px;
+            margin: 15px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            text-align: left;
+            transition: transform 0.3s;
+        }
+        .feature-item:hover {
+             transform: translateY(-5px);
+        }
+        .feature-item h3 {
+            color: #ff6f00;
+            margin-top: 0;
+        }
+
+        .sell-report {
+            background-color: #fff8f0;
+            border-top: 3px solid #ff6f00;
+            border-bottom: 3px solid #ff6f00;
+        }
+        .sell-report p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: 1.1em;
+        }
+
+        /* Футер */
+        footer {
+            background-color: #222;
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            font-size: 0.9em;
+        }
+        footer a {
+            color: #ff6f00;
+            text-decoration: none;
+        }
+        
+        /* Медиа-запросы для мобильных устройств */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2em;
+            }
+            .features-grid {
+                flex-direction: column;
+                align-items: center;
+            }
+            .feature-item {
+                width: 90%;
+            }
+        }
+        
+        /* Добавление кнопки переключения языка */
+        .lang-switcher {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+        .lang-switcher a {
+            color: white;
+            text-decoration: none;
+            padding: 5px 10px;
+            border: 1px solid white;
+            border-radius: 5px;
+            margin-left: 5px;
+            transition: background-color 0.3s;
+        }
+        .lang-switcher a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .feature-item img { width: 100%; height: auto; max-height: none; object-fit: contain; border-radius: 10px; margin-bottom: 16px; display: block; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12); }
+        .features-grid { justify-content: center; }
+        .use-cases .features-grid .feature-item h3 { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    
+   <div class="lang-switcher">
+    <a href="index.html">Українська</a>
+    <a href="es.html">Español</a>
+</div>
+
+    <header class="hero">
+        <div class="container">
+            <h1>Fines+: Full Control over Your Car Expenses and Maintenance.</h1>
+            <p>Analytics, fines, and service reminders in one application. Save time and money.</p>
+            <div class="cta-buttons">
+             <a href="https://play.google.com/store/apps/details?id=com.finesplus" class="cta-primary">Download App</a>
+                <a href="#features" class="cta-secondary">Learn More</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="features" class="features">
+        <div class="container">
+            <h2>Your Capabilities with Fines+</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <img src="screenshot-home.png?v=20261230" alt="Home screen" loading="lazy">
+                    <h3>🏠 Your car at a glance</h3>
+                    <p>Mileage, monthly spending, fuel consumption, a chart and recent operations.</p>
+                </div>
+                <div class="feature-item">
+                    <img src="screenshot-fuel.png?v=20261230" alt="Refuelling form" loading="lazy">
+                    <h3>⛽ Refuelling</h3>
+                    <p>Date, mileage, fuel type and total. The app suggests a filling station nearby and can scan the pump with the camera.</p>
+                </div>
+                <div class="feature-item">
+                    <img src="screenshot-service.png?v=20261230" alt="Maintenance form" loading="lazy">
+                    <h3>🔧 Maintenance</h3>
+                    <p>Completed and planned work, its cost and a recommended service station nearby.</p>
+                </div>
+                <div class="feature-item">
+                    <img src="screenshot-insurance.png?v=20261230" alt="Insurance form" loading="lazy">
+                    <h3>🛡️ Insurance</h3>
+                    <p>Company, policy number, validity dates and cost. A policy can be added by scanning its QR code.</p>
+                </div>
+                <div class="feature-item">
+                    <img src="screenshot-expense.png?v=20261230" alt="Adding an expense" loading="lazy">
+                    <h3>➕ Other expenses</h3>
+                    <p>Car wash, tuning, oil, battery, tyres — added in a few taps.</p>
+                </div>
+                <div class="feature-item">
+                    <img src="screenshot-schedule.png?v=20261230" alt="Reminders" loading="lazy">
+                    <h3>🔔 Reminders</h3>
+                    <p>Reminders about planned maintenance and insurance expiry.</p>
+                </div>
+                <div class="feature-item">
+                    <img src="screenshot-fines.png?v=20261230" alt="Fine check" loading="lazy">
+                    <h3>🔍 Fine check</h3>
+                    <p>Check current fines by plate number and registration certificate.</p>
+                </div>
+                <div class="feature-item">
+                    <img src="screenshot-garage.png?v=20261230" alt="Settings" loading="lazy">
+                    <h3>🚗 Garage and settings</h3>
+                    <p>Your cars, language, currency and units.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="sell-report">
+        <div class="container">
+            <h2>Selling your car? Hand over the full service history in one file</h2>
+            <p>Fines+ generates a buyer's report — a PDF with the app's logo, current mileage, full maintenance history, and every checked fine. It builds buyer trust and speeds up the sale.</p>
+            <div class="cta-buttons">
+                <a href="https://play.google.com/store/apps/details?id=com.finesplus" class="cta-primary">Try It Free</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="use-cases">
+        <div class="container">
+            <h2>When Fines+ comes in handy</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <h3>Everyday driving</h3>
+                    <p>Log refuelling and see what a month behind the wheel really costs.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Scheduled maintenance</h3>
+                    <p>Plan a service ahead and the app will remind you.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Selling your car</h3>
+                    <p>Hand the buyer the service history as a single PDF file.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<section class="final-cta">
+    <div class="container">
+        <h2>Ready to take full control of your car expenses?</h2>
+        <div class="cta-buttons">
+            <a href="https://play.google.com/store/apps/details?id=com.finesplus" class="cta-primary">Download Fines+ Now!</a>
+        </div>
+    </div>
+</section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Fines+. All rights reserved. | <a href="https://bil106.github.io/finesplus-privacy-policy/">Privacy Policy</a></p>
+        </div>
+    </footer>
+
+</body>
+</html>
