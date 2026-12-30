@@ -33,13 +33,6 @@ class AppConfig {
   @JsonKey(defaultValue: true)
   final bool facebookLoginEnabled;
 
-  /// Whether the paywall shows the "30-day money back guarantee" badge. Only
-  /// a brand that actually honors such refunds keeps it on - otherwise it's a
-  /// promise its Terms don't make (refunds follow Google Play's policy).
-  /// Defaults to true so existing configs keep today's behavior.
-  @JsonKey(defaultValue: true)
-  final bool moneyBackGuaranteeEnabled;
-
   /// Header photo of the paywall. The photos are teal; the screen rotates
   /// their hue to the brand's primary color, so one asset serves every flavor.
   @JsonKey(defaultValue: 'assets/images/paywall/hero_car_city.png')
@@ -117,7 +110,6 @@ class AppConfig {
     this.market = 'UA',
     this.finesCheckEnabled = true,
     this.facebookLoginEnabled = true,
-    this.moneyBackGuaranteeEnabled = true,
     this.paywallHeroAsset = 'assets/images/paywall/hero_car_city.png',
     this.termsUrl,
     this.privacyPolicyUrl,

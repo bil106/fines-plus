@@ -425,25 +425,6 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              if (config.moneyBackGuaranteeEnabled) ...[
-                                Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    const Icon(Icons.check, color: AppColors.textSecondary, size: 13),
-                                    const SizedBox(width: 5),
-                                    Flexible(
-                                      child: Text(
-                                        S.of(context).money_back,
-                                        maxLines: 2,
-                                        softWrap: true,
-                                        style: textTheme.black14bold.copyWith(fontSize: 10.5, fontWeight: FontWeight.w400, color: AppColors.textSecondary),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                const SizedBox(width: 16),
-                              ],
                               Row(
                                 mainAxisSize: MainAxisSize.min,
                                 crossAxisAlignment: CrossAxisAlignment.start,

@@ -16,7 +16,6 @@ AppConfig _$AppConfigFromJson(Map<String, dynamic> json) => AppConfig(
   market: json['market'] as String? ?? 'UA',
   finesCheckEnabled: json['finesCheckEnabled'] as bool? ?? true,
   facebookLoginEnabled: json['facebookLoginEnabled'] as bool? ?? true,
-  moneyBackGuaranteeEnabled: json['moneyBackGuaranteeEnabled'] as bool? ?? true,
   paywallHeroAsset:
       json['paywallHeroAsset'] as String? ??
       'assets/images/paywall/hero_car_city.png',
@@ -55,7 +54,6 @@ Map<String, dynamic> _$AppConfigToJson(AppConfig instance) => <String, dynamic>{
   'market': instance.market,
   'finesCheckEnabled': instance.finesCheckEnabled,
   'facebookLoginEnabled': instance.facebookLoginEnabled,
-  'moneyBackGuaranteeEnabled': instance.moneyBackGuaranteeEnabled,
   'paywallHeroAsset': instance.paywallHeroAsset,
   'termsUrl': instance.termsUrl,
   'privacyPolicyUrl': instance.privacyPolicyUrl,

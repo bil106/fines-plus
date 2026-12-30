@@ -518,9 +518,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "Статистика пробігу",
     ),
     "min_char": MessageLookupByLibrary.simpleMessage("Мінімум 6 символів"),
-    "money_back": MessageLookupByLibrary.simpleMessage(
-      "30-денна гарантія повернення грошей!",
-    ),
     "month": MessageLookupByLibrary.simpleMessage("Місяць"),
     "month_apr": MessageLookupByLibrary.simpleMessage("Квітень"),
     "month_aug": MessageLookupByLibrary.simpleMessage("Серпень"),

@@ -3656,16 +3656,6 @@ class S {
     return Intl.message('Get My Plan', name: 'get_plan', desc: '', args: []);
   }
 
-  /// `30-day money back guarantee!`
-  String get money_back {
-    return Intl.message(
-      '30-day money back guarantee!',
-      name: 'money_back',
-      desc: '',
-      args: [],
-    );
-  }
-
   /// `Safe and secure payment`
   String get pay_safe {
     return Intl.message(

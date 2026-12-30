@@ -86,8 +86,8 @@ class _ReminderFormState extends State<_ReminderForm> {
 
     final newReminder = ReminderModel(
       id: widget.reminder?.id ?? 'reminder_${DateTime.now().millisecondsSinceEpoch}',
-      title: titleController.text.trim().isEmpty ? 'Test notification' : titleController.text.trim(),
-      description: descriptionController.text.trim().isEmpty ? 'Push check' : descriptionController.text.trim(),
+      title: titleController.text.trim().isEmpty ? S.of(context).reminder : titleController.text.trim(),
+      description: descriptionController.text.trim(),
       dateTime: selectedDateTime,
       isCompleted: widget.reminder?.isCompleted ?? false,
       isPlannedService: widget.reminder?.isPlannedService ?? false,

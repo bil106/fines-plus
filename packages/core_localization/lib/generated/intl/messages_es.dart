@@ -551,9 +551,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "Estadísticas de kilometraje",
     ),
     "min_char": MessageLookupByLibrary.simpleMessage("Mínimo 6 caracteres"),
-    "money_back": MessageLookupByLibrary.simpleMessage(
-      "¡Garantía de reembolso de 30 días!",
-    ),
     "month": MessageLookupByLibrary.simpleMessage("Mes"),
     "month_apr": MessageLookupByLibrary.simpleMessage("Abril"),
     "month_aug": MessageLookupByLibrary.simpleMessage("Agosto"),
