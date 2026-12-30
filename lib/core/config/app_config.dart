@@ -61,6 +61,10 @@ class AppConfig {
   /// changes.
   final Map<String, String>? copyOverrides;
 
+  /// The brand's own AdMob banner unit, used by Android release builds. A
+  /// brand without one gets Google's test banner, which earns nothing.
+  final String? bannerAdUnitIdAndroid;
+
   /// Per-brand theme tokens for the redesigned dashboard-style screens (see
   /// packages/design_system/lib/theme/app_brand_theme.dart). Every field
   /// defaults to the values the Fines+OS mockup was designed with, so an
@@ -118,6 +122,7 @@ class AppConfig {
     this.termsUrl,
     this.privacyPolicyUrl,
     this.copyOverrides,
+    this.bannerAdUnitIdAndroid,
     this.surfaceBgHex = '#F5F3ED',
     this.surfaceBorderHex = '#E6E1D2',
     this.dividerHex = '#E7E3D6',

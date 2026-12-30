@@ -6,5 +6,6 @@
   "phoneNumber": "REPLACE_ME",
   "viberNumber": "REPLACE_ME",
   "market": "UA",
-  "finesCheckEnabled": true
+  "finesCheckEnabled": true,
+  "bannerAdUnitIdAndroid": "ca-app-pub-1588977103337624/4534928418"
 }

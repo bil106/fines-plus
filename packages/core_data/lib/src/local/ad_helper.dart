@@ -3,13 +3,11 @@ import 'dart:io';
 class AdHelper {
   static bool get _isRelease => bool.fromEnvironment("dart.vm.product");
 
-  static String get bannerAdUnitId {
-    if (_isRelease) {
-     return Platform.isAndroid ? "ca-app-pub-3940256099942544/6300978111" : "ca-app-pub-3940256099942544/2934735716";
-    } else {
- 
-      return Platform.isAndroid ? "ca-app-pub-3940256099942544/6300978111" : "ca-app-pub-3940256099942544/2934735716";
-    }
+  /// [releaseUnitId] is the brand's Android banner. Everything else gets
+  /// Google's test unit, so development clicks never hit a real one.
+  static String bannerAdUnitId(String? releaseUnitId) {
+    if (_isRelease && Platform.isAndroid && releaseUnitId != null) return releaseUnitId;
+    return Platform.isAndroid ? "ca-app-pub-3940256099942544/6300978111" : "ca-app-pub-3940256099942544/2934735716";
   }
 
 

@@ -1,11 +1,4 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
-//
-// NOTE: hand-updated alongside the market/finesCheckEnabled/
-// facebookLoginEnabled/moneyBackGuaranteeEnabled/paywallHeroAsset/termsUrl/privacyPolicyUrl fields, and again for the surfaceBgHex/surfaceBorderHex/
-// dividerHex/alertBgHex/alertBorderHex/alertFgHex/status*/displayFontFamily/
-// bodyFontFamily/monoFontFamily brand-theme fields, added to AppConfig.
-// Re-run `dart run build_runner build --delete-conflicting-outputs` to
-// regenerate the canonical version once you can run it locally.
 
 part of 'app_config.dart';
 
@@ -32,6 +25,7 @@ AppConfig _$AppConfigFromJson(Map<String, dynamic> json) => AppConfig(
   copyOverrides: (json['copyOverrides'] as Map<String, dynamic>?)?.map(
     (k, e) => MapEntry(k, e as String),
   ),
+  bannerAdUnitIdAndroid: json['bannerAdUnitIdAndroid'] as String?,
   surfaceBgHex: json['surfaceBgHex'] as String? ?? '#F5F3ED',
   surfaceBorderHex: json['surfaceBorderHex'] as String? ?? '#E6E1D2',
   dividerHex: json['dividerHex'] as String? ?? '#E7E3D6',
@@ -45,7 +39,8 @@ AppConfig _$AppConfigFromJson(Map<String, dynamic> json) => AppConfig(
   statusDangerBgHex: json['statusDangerBgHex'] as String? ?? '#FBE0E2',
   statusInfoHex: json['statusInfoHex'] as String? ?? '#00A99A',
   statusCompleteHex: json['statusCompleteHex'] as String? ?? '#79B58A',
-  displayFontFamily: json['displayFontFamily'] as String? ?? 'Big Shoulders Display',
+  displayFontFamily:
+      json['displayFontFamily'] as String? ?? 'Big Shoulders Display',
   bodyFontFamily: json['bodyFontFamily'] as String? ?? 'Manrope',
   monoFontFamily: json['monoFontFamily'] as String? ?? 'JetBrains Mono',
 );
@@ -62,9 +57,10 @@ Map<String, dynamic> _$AppConfigToJson(AppConfig instance) => <String, dynamic>{
   'facebookLoginEnabled': instance.facebookLoginEnabled,
   'moneyBackGuaranteeEnabled': instance.moneyBackGuaranteeEnabled,
   'paywallHeroAsset': instance.paywallHeroAsset,
-  if (instance.termsUrl != null) 'termsUrl': instance.termsUrl,
-  if (instance.privacyPolicyUrl != null) 'privacyPolicyUrl': instance.privacyPolicyUrl,
-  if (instance.copyOverrides != null) 'copyOverrides': instance.copyOverrides,
+  'termsUrl': instance.termsUrl,
+  'privacyPolicyUrl': instance.privacyPolicyUrl,
+  'copyOverrides': instance.copyOverrides,
+  'bannerAdUnitIdAndroid': instance.bannerAdUnitIdAndroid,
   'surfaceBgHex': instance.surfaceBgHex,
   'surfaceBorderHex': instance.surfaceBorderHex,
   'dividerHex': instance.dividerHex,

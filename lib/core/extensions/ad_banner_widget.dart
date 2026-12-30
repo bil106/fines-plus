@@ -1,7 +1,9 @@
 import 'package:core_data/core_data.dart';
+import 'package:fines_plus/core/config/app_config.dart';
 import 'package:fines_plus/core/extensions/subscription_helper.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 class AdBannerWidget extends StatefulWidget {
@@ -51,7 +53,7 @@ class _AdBannerWidgetState extends State<AdBannerWidget> {
     _isLoading = true;
 
     _bannerAd = BannerAd(
-      adUnitId: AdHelper.bannerAdUnitId,
+      adUnitId: AdHelper.bannerAdUnitId(context.read<AppConfig>().bannerAdUnitIdAndroid),
       size: widget.size,
       request: const AdRequest(),
       listener: BannerAdListener(
