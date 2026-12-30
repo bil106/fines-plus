@@ -2,13 +2,15 @@ import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:core_localization/generated/l10n.dart';
-import 'package:fines_plus/core/extensions/subscription_helper.dart';
 import 'package:fines_plus/env/env.dart';
 import 'package:fines_plus/features/subscription/data/models/user_subscription.dart';
 import 'package:fines_plus/features/subscription/data/repository/subscription_repository.dart';
+import 'package:fines_plus/features/subscription/domain/store_offer.dart';
 import 'package:fines_plus/features/subscription/presentation/cubit/purchase/purchase_event.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:in_app_purchase_android/in_app_purchase_android.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../domain/entities/subscription.dart';
@@ -23,8 +25,14 @@ bool _purchaseInProgress = false;
   final _controller = StreamController<PurchaseEvent>.broadcast();
   StreamSubscription<List<PurchaseDetails>>? _purchaseSub;
 
-  final Map<String, ProductDetails> _products = {};
   bool _disposed = false;
+
+  /// How long one confirmation from Google Play keeps premium active. Renewed
+  /// on every launch while Play still reports the subscription, so a
+  /// cancelled, expired or refunded one lapses within this window.
+  static const entitlementWindow = Duration(days: 7);
+
+  StreamSubscription<User?>? _authSub;
 
   SubscriptionRepository(this._iap, this._auth, this._firestore) {
     _initPurchaseListener();
@@ -41,8 +49,28 @@ bool _purchaseInProgress = false;
           _safeAdd(PurchaseEvent.error(e.toString()));
         },
       );
+      if (defaultTargetPlatform == TargetPlatform.android) {
+        _authSub = _auth.authStateChanges().listen((user) {
+          if (user != null) unawaited(_syncActiveSubscription(user.uid));
+        });
+      }
     } catch (_) {
       // Billing not available on this device — skip purchase stream
+    }
+  }
+
+  Future<void> _syncActiveSubscription(String uid) async {
+    try {
+      final addition = _iap.getPlatformAddition<InAppPurchaseAndroidPlatformAddition>();
+      final response = await addition.queryPastPurchases();
+      for (final p in response.pastPurchases) {
+        // Restored/owned purchases only: a pending one isn't paid yet.
+        if (p.status != PurchaseStatus.purchased) continue;
+        await _handleSuccess(p, uid);
+        await _completePurchaseSafely(p);
+      }
+    } catch (e, s) {
+      FirebaseCrashlytics.instance.recordError(e, s, reason: 'syncActiveSubscription failed');
     }
   }
 
@@ -72,7 +100,7 @@ bool _purchaseInProgress = false;
   }
 
 @override
-  Future<void> startPurchase(SubscriptionPlan plan, {BuildContext? context}) async {
+  Future<void> startPurchase(SubscriptionPlan plan, {ProductDetails? product, BuildContext? context}) async {
     if (_disposed || _purchaseInProgress) return;
 
     final available = await _iap.isAvailable();
@@ -94,18 +122,19 @@ bool _purchaseInProgress = false;
         throw Exception('Billing service disconnected');
       }
 
-      final response = await _iap.queryProductDetails({plan.id});
-      if (response.productDetails.isEmpty) {
-        FirebaseCrashlytics.instance.log('Product not found: ${plan.id}, errors: ${response.error}');
-        _safeAdd(PurchaseEvent.error('store_unavailable'));
-        return;
+      var selected = product;
+      if (selected == null) {
+        final response = await _iap.queryProductDetails({plan.id});
+        selected = StoreOffer.fromProducts(response.productDetails)[plan.id]?.product;
+        if (selected == null) {
+          FirebaseCrashlytics.instance.log('Product not found: ${plan.id}, errors: ${response.error}');
+          _safeAdd(PurchaseEvent.error('store_unavailable'));
+          return;
+        }
       }
 
-      final product = response.productDetails.first;
-      _products[product.id] = product;
-
       final success = await _iap.buyNonConsumable(
-        purchaseParam: PurchaseParam(productDetails: product),
+        purchaseParam: PurchaseParam(productDetails: selected),
       );
       if (!success) {
         FirebaseCrashlytics.instance.log('buyNonConsumable returned false for ${plan.id}');
@@ -178,8 +207,10 @@ bool _purchaseInProgress = false;
           await _completePurchaseSafely(p);
         }
       } catch (e, s) {
+        // Left uncompleted on purpose: [_syncActiveSubscription] retries on
+        // the next launch, and Play refunds a purchase nobody acknowledged.
         FirebaseCrashlytics.instance.recordError(e, s);
-        await _completePurchaseSafely(p);
+        _safeAdd(PurchaseEvent.error(e.toString()));
       }
     }
   }
@@ -194,21 +225,18 @@ bool _purchaseInProgress = false;
   }
 
   Future<void> _handleSuccess(PurchaseDetails p, String uid) async {
+    // Play doesn't expose the expiry to the client, see [entitlementWindow].
+    // iOS has no such re-check yet and keeps the plan's nominal length.
     final months = p.productID == 'sub_quarter' ? 3 : 12;
-    final endDate = DateTime.now().add(Duration(days: months * 30));
+    final endDate = DateTime.now().add(
+      defaultTargetPlatform == TargetPlatform.android ? entitlementWindow : Duration(days: months * 30),
+    );
 
-    final userRef = _firestore.collection('users').doc(uid);
-    final data = (await userRef.get()).data();
-    // Only the yearly plan removes ads. An account that already subscribed
-    // before this flag existed keeps its ad-free experience on renewal.
-    final adFree =
-        p.productID == SubscriptionHelper.yearlyProductId ||
-        ((data?['adFree'] as bool?) ?? data?['subscriptionEndDate'] != null);
-
-    await userRef.set({
+    await _firestore.collection('users').doc(uid).set({
       'isSubscribed': true,
       'subscriptionEndDate': endDate,
-      'adFree': adFree,
+      // Read only by app versions where just the yearly plan removed ads.
+      'adFree': true,
     }, SetOptions(merge: true));
   }
 
@@ -220,7 +248,8 @@ bool _purchaseInProgress = false;
 
   void dispose() {
     _disposed = true;
-    _purchaseSub?.cancel(); 
+    _purchaseSub?.cancel();
+    _authSub?.cancel();
     _controller.close();
   }
 

@@ -357,8 +357,7 @@
    "please_update": "Будь ласка, оновіть програму, щоб продовжити використання.",
    "update": "Оновити",
    "subscription": "Передплата",
-   "subscription_subtitle": "Повний доступ до контролю штрафів, ТО та страхування",
-   "subscription_subtitle_no_fines": "Повний доступ до контролю ТО, страхування та витрат",
+   "subscription_subtitle": "Premium прибирає рекламу в застосунку",
    "store_unavailable": "Магазин недоступний",
    "click_again": "Натисніть ще раз, щоб вийти",
    "enter_email": "Введіть email",
@@ -472,9 +471,10 @@
    "period_year": "рік",
    "per_day_suffix": "/ день",
    "per_month_suffix": "/ місяць",
-   "trial_disclosure_detailed": "7 днів безкоштовно, потім {price} за {period}. Скасувати можна в будь-який момент, не менш ніж за 24 години до закінчення пробного періоду, в налаштуваннях Google Play. Підписка автоматично поновлюється, якщо її не скасовано.",
+   "trial_disclosure_detailed": "{days, plural, one{{days} день} few{{days} дні} other{{days} днів}} безкоштовно, потім {price} за {period}. Скасувати можна в будь-який момент, не менш ніж за 24 години до закінчення пробного періоду, в налаштуваннях Google Play. Підписка автоматично поновлюється, якщо її не скасовано.",
    "@trial_disclosure_detailed": {
      "placeholders": {
+      "days": {"type": "int"},
        "price": { "type": "String" },
        "period": { "type": "String" }
      }
@@ -628,11 +628,7 @@
   "fuel_pump_scan_success_subtitle": "Ціна, обсяг та сума заповнені",
   "fuel_save_badge_title": "Чудова робота!",
   "fuel_save_badge_subtitle": "Дані про заправку збережено",
-  "paywall_headline": "Відкрийте всі можливості {brand}",
-  "paywall_feature_fines": "Перевірка штрафів",
-  "paywall_feature_scan": "Скан дисплея колонки на АЗС",
-  "paywall_feature_documents": "Документи та нагадування про страхування",
-  "paywall_feature_service": "Журнал ТО та обслуговування",
+  "paywall_headline": "{brand} без реклами",
   "paywall_feature_no_ads": "Без реклами",
   "paywall_save_percent": "Економія {percent}%",
   "@paywall_save_percent": {
@@ -646,22 +642,30 @@
       "brand": { "type": "String" }
     }
   },
-  "paywall_feature_service_reminders": "ТО, страхування та нагадування",
-  "paywall_feature_fuel": "Облік пального та витрат",
-  "paywall_feature_stats": "Статистика та звіти",
   "paywall_per_week_suffix": "/ тиждень",
-  "paywall_plan_trial_then": "7 днів безкоштовно, далі {price} / {period}",
+  "paywall_plan_trial_then": "{days, plural, one{{days} день} few{{days} дні} other{{days} днів}} безкоштовно, далі {price} / {period}",
   "@paywall_plan_trial_then": {
     "placeholders": {
+      "days": {"type": "int"},
       "price": { "type": "String" },
       "period": { "type": "String" }
     }
   },
-  "paywall_contains_ads": "З рекламою",
   "insurance_add_policy": "Додати страхування",
   "insurance_edit_policy": "Редагувати страхування",
   "insurance_delete_confirm": "Видалити цю страховку?",
   "search_address_hint": "Пошук адреси",
   "nothing_found": "Нічого не знайдено",
-  "pick_place_hint": "Торкніться карти, СТО або знайдіть адресу"
+  "pick_place_hint": "Торкніться карти, СТО або знайдіть адресу",
+  "reminder_permission_title": "Нагадаємо вчасно",
+  "reminder_permission_body": "Дозвольте сповіщення та будильники, щоб ми нагадали вам про це в потрібний день.",
+  "reminder_permission_allow": "Дозволити",
+  "reminder_permission_later": "Не зараз",
+  "subscription_disclosure": "{price} за {period}. Скасувати можна в будь-який момент у налаштуваннях Google Play. Підписка автоматично поновлюється, якщо її не скасовано.",
+  "@subscription_disclosure": {"placeholders": {"price": {"type": "String"}, "period": {"type": "String"}}},
+  "paywall_plan_price": "{price} / {period}",
+  "@paywall_plan_price": {"placeholders": {"price": {"type": "String"}, "period": {"type": "String"}}},
+  "paywall_benefit_no_ads": "Жодної реклами на екранах",
+  "paywall_benefit_free_features": "Усі функції доступні й без підписки",
+  "paywall_benefit_support": "Ви підтримуєте розвиток застосунку"
 }

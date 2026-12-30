@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:auto_route/auto_route.dart';
 import 'package:core_localization/generated/l10n.dart';
 import 'package:design_system/colors/app_colors.dart';
@@ -20,6 +21,7 @@ import 'package:fines_plus/features/vehicle/presentation/cubit/garage_state.dart
 import 'package:fines_plus/features/vehicle/presentation/screens/garage_screen.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:fines_plus/app/router/home_screen_wrapper.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -401,6 +403,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       height: 1,
                       color: context.brandTheme.divider,
                     ),
+                    if (!Platform.isIOS) ...[
+                      _buildActionRow(
+                        title: S.of(context).subscription,
+                        onTap: () => context
+                            .findAncestorStateOfType<HomeScreenWrapperState>()
+                            ?.openPage(HomePage.subscription),
+                      ),
+                      Divider(thickness: 1, height: 1, color: context.brandTheme.divider),
+                    ],
                     _buildActionRow(
                       title: S.of(context).privacy_policy,
                       onTap: () => _openPrivacyPolicy(context),

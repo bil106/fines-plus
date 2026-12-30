@@ -48,26 +48,31 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m11(rating) => "calificación: ${rating}";
 
-  static String m12(brand) => "Desbloquea todo el potencial de ${brand}";
+  static String m12(brand) => "${brand} sin anuncios";
 
-  static String m13(price, period) =>
-      "7 días gratis, luego ${price} / ${period}";
+  static String m13(price, period) => "${price} / ${period}";
 
-  static String m14(percent) => "Ahorra ${percent}%";
+  static String m14(days, price, period) =>
+      "${days} días gratis, luego ${price} / ${period}";
 
-  static String m15(days) => "Servicio planeado en ${days} días.";
+  static String m15(percent) => "Ahorra ${percent}%";
 
-  static String m16(count) => "Aprox. en ${count} días";
+  static String m16(days) => "Servicio planeado en ${days} días.";
 
-  static String m17(count) => "Aprox. en ${count} semanas";
+  static String m17(count) => "Aprox. en ${count} días";
 
-  static String m18(km) => "Cambio de aceite en ${km} km";
+  static String m18(count) => "Aprox. en ${count} semanas";
 
-  static String m19(distance, unit) =>
+  static String m19(km) => "Cambio de aceite en ${km} km";
+
+  static String m20(distance, unit) =>
       "Mejor calificado cerca · ${distance} ${unit}";
 
-  static String m20(price, period) =>
-      "Prueba gratis de 7 días, después ${price} por ${period}. Cancela cuando quieras, al menos 24 horas antes de que termine la prueba, en los ajustes de Google Play. La suscripción se renueva automáticamente si no la cancelas.";
+  static String m21(price, period) =>
+      "${price} por ${period}. Cancela cuando quieras en los ajustes de Google Play. La suscripción se renueva automáticamente si no la cancelas.";
+
+  static String m22(days, price, period) =>
+      "Prueba gratis de ${days} días, después ${price} por ${period}. Cancela cuando quieras, al menos 24 horas antes de que termine la prueba, en los ajustes de Google Play. La suscripción se renueva automáticamente si no la cancelas.";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -658,40 +663,26 @@ class MessageLookup extends MessageLookupByLibrary {
     "password": MessageLookupByLibrary.simpleMessage("Contraseña"),
     "pay": MessageLookupByLibrary.simpleMessage("Pagar"),
     "pay_safe": MessageLookupByLibrary.simpleMessage("Pago seguro y protegido"),
-    "paywall_contains_ads": MessageLookupByLibrary.simpleMessage(
-      "Con anuncios",
+    "paywall_benefit_free_features": MessageLookupByLibrary.simpleMessage(
+      "Todas las funciones siguen siendo gratis",
     ),
-    "paywall_feature_documents": MessageLookupByLibrary.simpleMessage(
-      "Documentos y recordatorios del seguro",
+    "paywall_benefit_no_ads": MessageLookupByLibrary.simpleMessage(
+      "Ningún anuncio en ninguna pantalla",
     ),
-    "paywall_feature_fines": MessageLookupByLibrary.simpleMessage(
-      "Consulta de multas",
-    ),
-    "paywall_feature_fuel": MessageLookupByLibrary.simpleMessage(
-      "Control de combustible y gastos",
+    "paywall_benefit_support": MessageLookupByLibrary.simpleMessage(
+      "Apoyas el desarrollo de la aplicación",
     ),
     "paywall_feature_no_ads": MessageLookupByLibrary.simpleMessage(
       "Sin anuncios",
-    ),
-    "paywall_feature_scan": MessageLookupByLibrary.simpleMessage(
-      "Escanea el display del surtidor",
-    ),
-    "paywall_feature_service": MessageLookupByLibrary.simpleMessage(
-      "Registro de mantenimiento y servicio",
-    ),
-    "paywall_feature_service_reminders": MessageLookupByLibrary.simpleMessage(
-      "Servicio, seguro y recordatorios",
-    ),
-    "paywall_feature_stats": MessageLookupByLibrary.simpleMessage(
-      "Estadísticas e informes",
     ),
     "paywall_headline": m12,
     "paywall_no_commitment": MessageLookupByLibrary.simpleMessage(
       "Sin compromiso. Cancela cuando quieras.",
     ),
     "paywall_per_week_suffix": MessageLookupByLibrary.simpleMessage("/ semana"),
-    "paywall_plan_trial_then": m13,
-    "paywall_save_percent": m14,
+    "paywall_plan_price": m13,
+    "paywall_plan_trial_then": m14,
+    "paywall_save_percent": m15,
     "pdf": MessageLookupByLibrary.simpleMessage("PDF"),
     "per_day_suffix": MessageLookupByLibrary.simpleMessage("/ día"),
     "per_month_suffix": MessageLookupByLibrary.simpleMessage("/ mes"),
@@ -701,7 +692,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "pick_place_hint": MessageLookupByLibrary.simpleMessage(
       "Toca el mapa o un taller, o busca una dirección",
     ),
-    "planned_service_lead_reminder_body": m15,
+    "planned_service_lead_reminder_body": m16,
     "planned_service_reminder_body": MessageLookupByLibrary.simpleMessage(
       "Tienes un servicio planeado. Agrega el costo cuando esté hecho.",
     ),
@@ -739,8 +730,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "register": MessageLookupByLibrary.simpleMessage("Registrarse"),
     "registration": MessageLookupByLibrary.simpleMessage("Registro"),
     "reminder": MessageLookupByLibrary.simpleMessage("Recordatorio"),
-    "reminder_approx_days": m16,
-    "reminder_approx_weeks": m17,
+    "reminder_approx_days": m17,
+    "reminder_approx_weeks": m18,
     "reminder_insurance_expires": MessageLookupByLibrary.simpleMessage(
       "El seguro vence",
     ),
@@ -750,8 +741,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "reminder_oil_due": MessageLookupByLibrary.simpleMessage(
       "Es hora de cambiar el aceite",
     ),
-    "reminder_oil_in_km": m18,
+    "reminder_oil_in_km": m19,
     "reminder_overdue": MessageLookupByLibrary.simpleMessage("Vencido"),
+    "reminder_permission_allow": MessageLookupByLibrary.simpleMessage(
+      "Permitir",
+    ),
+    "reminder_permission_body": MessageLookupByLibrary.simpleMessage(
+      "Permite las notificaciones y alarmas para que podamos recordártelo el día indicado.",
+    ),
+    "reminder_permission_later": MessageLookupByLibrary.simpleMessage(
+      "Ahora no",
+    ),
+    "reminder_permission_title": MessageLookupByLibrary.simpleMessage(
+      "Recordatorios a tiempo",
+    ),
     "reminder_soon": MessageLookupByLibrary.simpleMessage("Pronto"),
     "remove": MessageLookupByLibrary.simpleMessage("Eliminar"),
     "repair": MessageLookupByLibrary.simpleMessage("Reparación"),
@@ -795,7 +798,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "service_balansuvannya_kolis": MessageLookupByLibrary.simpleMessage(
       "Balanceo de ruedas",
     ),
-    "service_best_rating_distance": m19,
+    "service_best_rating_distance": m20,
     "service_capitalnyy_remont_dvyhuna": MessageLookupByLibrary.simpleMessage(
       "Reparación mayor del motor",
     ),
@@ -1305,14 +1308,12 @@ class MessageLookup extends MessageLookupByLibrary {
       "Tienda no disponible",
     ),
     "subscription": MessageLookupByLibrary.simpleMessage("Suscripción"),
+    "subscription_disclosure": m21,
     "subscription_error": MessageLookupByLibrary.simpleMessage(
       "Error de suscripción",
     ),
     "subscription_subtitle": MessageLookupByLibrary.simpleMessage(
-      "Acceso completo al control de multas, mantenimiento y seguro",
-    ),
-    "subscription_subtitle_no_fines": MessageLookupByLibrary.simpleMessage(
-      "Acceso completo al control de mantenimiento, seguro y gastos",
+      "Premium quita los anuncios de la aplicación",
     ),
     "sum_short": MessageLookupByLibrary.simpleMessage("Monto"),
     "tank_volume_gallons": MessageLookupByLibrary.simpleMessage(
@@ -1339,7 +1340,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "track_costs": MessageLookupByLibrary.simpleMessage(
       "Controla gastos, kilometraje y rendimiento",
     ),
-    "trial_disclosure_detailed": m20,
+    "trial_disclosure_detailed": m22,
     "tuning": MessageLookupByLibrary.simpleMessage("Personalización"),
     "type": MessageLookupByLibrary.simpleMessage("Tipo"),
     "ukr": MessageLookupByLibrary.simpleMessage("Ucraniano"),

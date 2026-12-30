@@ -6,36 +6,23 @@ import 'package:design_system/theme/app_brand_theme.dart';
 import 'package:fines_plus/features/subscription/presentation/widgets/paywall_image.dart';
 import 'package:flutter/material.dart';
 
-/// What the subscription includes, shared by every plan. The fines row only
-/// shows for flavors/markets where the fines check exists.
+/// What a subscription gives, the same for every plan: no ads. The app's
+/// features are free, so none of them is listed as a paid one.
 class PaywallFeatureList extends StatelessWidget {
   static const String _iconsDir = 'assets/images/paywall/';
 
   final Color accent;
   final double hueShift;
-  final bool showFines;
 
-  const PaywallFeatureList({
-    super.key,
-    required this.accent,
-    required this.hueShift,
-    required this.showFines,
-  });
+  const PaywallFeatureList({super.key, required this.accent, required this.hueShift});
 
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
     final features = <(String, String)>[
-      if (showFines) ('icon_shield', s.paywall_feature_fines),
-      ('icon_scan', s.paywall_feature_scan),
-      ('icon_fuel', s.paywall_feature_fuel),
-      if (showFines)
-        ('icon_service', s.paywall_feature_service_reminders)
-      else ...[
-        ('icon_service', s.paywall_feature_service),
-        ('icon_shield', s.paywall_feature_documents),
-      ],
-      ('icon_analytics', s.paywall_feature_stats),
+      ('icon_shield', s.paywall_benefit_no_ads),
+      ('icon_analytics', s.paywall_benefit_free_features),
+      ('icon_service', s.paywall_benefit_support),
     ];
 
     return Container(

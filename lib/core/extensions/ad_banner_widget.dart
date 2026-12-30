@@ -32,7 +32,7 @@ class _AdBannerWidgetState extends State<AdBannerWidget> {
       return;
     }
 
-    final adFree = await SubscriptionHelper.isUserAdFree(user.uid);
+    final adFree = await SubscriptionHelper.isUserSubscribed(user.uid);
 
     if (!mounted) return;
 

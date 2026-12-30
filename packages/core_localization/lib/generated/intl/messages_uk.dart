@@ -48,26 +48,31 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m11(rating) => "рейтинг: ${rating}";
 
-  static String m12(brand) => "Відкрийте всі можливості ${brand}";
+  static String m12(brand) => "${brand} без реклами";
 
-  static String m13(price, period) =>
-      "7 днів безкоштовно, далі ${price} / ${period}";
+  static String m13(price, period) => "${price} / ${period}";
 
-  static String m14(percent) => "Економія ${percent}%";
+  static String m14(days, price, period) =>
+      "${Intl.plural(days, one: '${days} день', few: '${days} дні', other: '${days} днів')} безкоштовно, далі ${price} / ${period}";
 
-  static String m15(days) => "Заплановане ТО через ${days} дн.";
+  static String m15(percent) => "Економія ${percent}%";
 
-  static String m16(count) => "Орієнтовно через ${count} дн.";
+  static String m16(days) => "Заплановане ТО через ${days} дн.";
 
-  static String m17(count) => "Орієнтовно через ${count} тиж.";
+  static String m17(count) => "Орієнтовно через ${count} дн.";
 
-  static String m18(km) => "Заміна оливи через ${km} км";
+  static String m18(count) => "Орієнтовно через ${count} тиж.";
 
-  static String m19(distance, unit) =>
+  static String m19(km) => "Заміна оливи через ${km} км";
+
+  static String m20(distance, unit) =>
       "Найкращий рейтинг поруч · ${distance} ${unit}";
 
-  static String m20(price, period) =>
-      "7 днів безкоштовно, потім ${price} за ${period}. Скасувати можна в будь-який момент, не менш ніж за 24 години до закінчення пробного періоду, в налаштуваннях Google Play. Підписка автоматично поновлюється, якщо її не скасовано.";
+  static String m21(price, period) =>
+      "${price} за ${period}. Скасувати можна в будь-який момент у налаштуваннях Google Play. Підписка автоматично поновлюється, якщо її не скасовано.";
+
+  static String m22(days, price, period) =>
+      "${Intl.plural(days, one: '${days} день', few: '${days} дні', other: '${days} днів')} безкоштовно, потім ${price} за ${period}. Скасувати можна в будь-який момент, не менш ніж за 24 години до закінчення пробного періоду, в налаштуваннях Google Play. Підписка автоматично поновлюється, якщо її не скасовано.";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -627,30 +632,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "pay_safe": MessageLookupByLibrary.simpleMessage(
       "Безпечна та надійна оплата",
     ),
-    "paywall_contains_ads": MessageLookupByLibrary.simpleMessage("З рекламою"),
-    "paywall_feature_documents": MessageLookupByLibrary.simpleMessage(
-      "Документи та нагадування про страхування",
+    "paywall_benefit_free_features": MessageLookupByLibrary.simpleMessage(
+      "Усі функції доступні й без підписки",
     ),
-    "paywall_feature_fines": MessageLookupByLibrary.simpleMessage(
-      "Перевірка штрафів",
+    "paywall_benefit_no_ads": MessageLookupByLibrary.simpleMessage(
+      "Жодної реклами на екранах",
     ),
-    "paywall_feature_fuel": MessageLookupByLibrary.simpleMessage(
-      "Облік пального та витрат",
+    "paywall_benefit_support": MessageLookupByLibrary.simpleMessage(
+      "Ви підтримуєте розвиток застосунку",
     ),
     "paywall_feature_no_ads": MessageLookupByLibrary.simpleMessage(
       "Без реклами",
-    ),
-    "paywall_feature_scan": MessageLookupByLibrary.simpleMessage(
-      "Скан дисплея колонки на АЗС",
-    ),
-    "paywall_feature_service": MessageLookupByLibrary.simpleMessage(
-      "Журнал ТО та обслуговування",
-    ),
-    "paywall_feature_service_reminders": MessageLookupByLibrary.simpleMessage(
-      "ТО, страхування та нагадування",
-    ),
-    "paywall_feature_stats": MessageLookupByLibrary.simpleMessage(
-      "Статистика та звіти",
     ),
     "paywall_headline": m12,
     "paywall_no_commitment": MessageLookupByLibrary.simpleMessage(
@@ -659,8 +651,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "paywall_per_week_suffix": MessageLookupByLibrary.simpleMessage(
       "/ тиждень",
     ),
-    "paywall_plan_trial_then": m13,
-    "paywall_save_percent": m14,
+    "paywall_plan_price": m13,
+    "paywall_plan_trial_then": m14,
+    "paywall_save_percent": m15,
     "pdf": MessageLookupByLibrary.simpleMessage("PDF"),
     "per_day_suffix": MessageLookupByLibrary.simpleMessage("/ день"),
     "per_month_suffix": MessageLookupByLibrary.simpleMessage("/ місяць"),
@@ -670,7 +663,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "pick_place_hint": MessageLookupByLibrary.simpleMessage(
       "Торкніться карти, СТО або знайдіть адресу",
     ),
-    "planned_service_lead_reminder_body": m15,
+    "planned_service_lead_reminder_body": m16,
     "planned_service_reminder_body": MessageLookupByLibrary.simpleMessage(
       "Настав час запланованого ТО. Внесіть вартість після виконання.",
     ),
@@ -706,8 +699,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "register": MessageLookupByLibrary.simpleMessage("Зареєструватися"),
     "registration": MessageLookupByLibrary.simpleMessage("Реєстрація"),
     "reminder": MessageLookupByLibrary.simpleMessage("Нагадування"),
-    "reminder_approx_days": m16,
-    "reminder_approx_weeks": m17,
+    "reminder_approx_days": m17,
+    "reminder_approx_weeks": m18,
     "reminder_insurance_expires": MessageLookupByLibrary.simpleMessage(
       "Страхування закінчується",
     ),
@@ -717,8 +710,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "reminder_oil_due": MessageLookupByLibrary.simpleMessage(
       "Час замінити оливу",
     ),
-    "reminder_oil_in_km": m18,
+    "reminder_oil_in_km": m19,
     "reminder_overdue": MessageLookupByLibrary.simpleMessage("Прострочено"),
+    "reminder_permission_allow": MessageLookupByLibrary.simpleMessage(
+      "Дозволити",
+    ),
+    "reminder_permission_body": MessageLookupByLibrary.simpleMessage(
+      "Дозвольте сповіщення та будильники, щоб ми нагадали вам про це в потрібний день.",
+    ),
+    "reminder_permission_later": MessageLookupByLibrary.simpleMessage(
+      "Не зараз",
+    ),
+    "reminder_permission_title": MessageLookupByLibrary.simpleMessage(
+      "Нагадаємо вчасно",
+    ),
     "reminder_soon": MessageLookupByLibrary.simpleMessage("Скоро"),
     "remove": MessageLookupByLibrary.simpleMessage("Видалити"),
     "repair": MessageLookupByLibrary.simpleMessage("Ремонт"),
@@ -756,7 +761,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "service_balansuvannya_kolis": MessageLookupByLibrary.simpleMessage(
       "Балансування коліс",
     ),
-    "service_best_rating_distance": m19,
+    "service_best_rating_distance": m20,
     "service_capitalnyy_remont_dvyhuna": MessageLookupByLibrary.simpleMessage(
       "Капітальний ремонт двигуна",
     ),
@@ -1230,14 +1235,12 @@ class MessageLookup extends MessageLookupByLibrary {
       "Магазин недоступний",
     ),
     "subscription": MessageLookupByLibrary.simpleMessage("Передплата"),
+    "subscription_disclosure": m21,
     "subscription_error": MessageLookupByLibrary.simpleMessage(
       "Помилка підписки",
     ),
     "subscription_subtitle": MessageLookupByLibrary.simpleMessage(
-      "Повний доступ до контролю штрафів, ТО та страхування",
-    ),
-    "subscription_subtitle_no_fines": MessageLookupByLibrary.simpleMessage(
-      "Повний доступ до контролю ТО, страхування та витрат",
+      "Premium прибирає рекламу в застосунку",
     ),
     "sum_short": MessageLookupByLibrary.simpleMessage("Сума"),
     "tank_volume_gallons": MessageLookupByLibrary.simpleMessage(
@@ -1258,7 +1261,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "track_costs": MessageLookupByLibrary.simpleMessage(
       "Стежте за витратами, пробігом та ефективністю",
     ),
-    "trial_disclosure_detailed": m20,
+    "trial_disclosure_detailed": m22,
     "tuning": MessageLookupByLibrary.simpleMessage("Тюнінг"),
     "type": MessageLookupByLibrary.simpleMessage("Тип"),
     "ukr": MessageLookupByLibrary.simpleMessage("Українська"),

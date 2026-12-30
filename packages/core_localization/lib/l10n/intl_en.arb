@@ -356,8 +356,7 @@
 "please_update": "Please update the application to continue using it.",
 "update": "Update",
 "subscription": "Subscription",
-"subscription_subtitle": "Full access to fines, maintenance and insurance tracking",
-"subscription_subtitle_no_fines": "Full access to maintenance, insurance and expense tracking",
+"subscription_subtitle": "Premium removes the ads from the app",
 "store_unavailable": "Store unavailable",
 "click_again": "Click again to exit",
 "enter_email": "Enter email",
@@ -471,9 +470,10 @@
 "period_year": "year",
 "per_day_suffix": "/ day",
 "per_month_suffix": "/ month",
-"trial_disclosure_detailed": "7-day free trial, then {price} per {period}. Cancel anytime, at least 24 hours before the trial ends, in Google Play Settings. Subscription renews automatically unless cancelled.",
+"trial_disclosure_detailed": "{days}-day free trial, then {price} per {period}. Cancel anytime, at least 24 hours before the trial ends, in Google Play Settings. Subscription renews automatically unless cancelled.",
 "@trial_disclosure_detailed": {
   "placeholders": {
+      "days": {"type": "int"},
     "price": { "type": "String" },
     "period": { "type": "String" }
   }
@@ -627,11 +627,7 @@
   "fuel_pump_scan_success_subtitle": "Price, volume and total filled in",
   "fuel_save_badge_title": "Great job!",
   "fuel_save_badge_subtitle": "Fill-up saved",
-  "paywall_headline": "Unlock the full potential of {brand}",
-  "paywall_feature_fines": "Fines check",
-  "paywall_feature_scan": "Scan the fuel pump display",
-  "paywall_feature_documents": "Documents and insurance reminders",
-  "paywall_feature_service": "Service and maintenance log",
+  "paywall_headline": "{brand} without ads",
   "paywall_feature_no_ads": "No ads",
   "paywall_save_percent": "Save {percent}%",
   "@paywall_save_percent": {
@@ -645,22 +641,30 @@
       "brand": { "type": "String" }
     }
   },
-  "paywall_feature_service_reminders": "Service, insurance and reminders",
-  "paywall_feature_fuel": "Fuel and expense tracking",
-  "paywall_feature_stats": "Statistics and reports",
   "paywall_per_week_suffix": "/ week",
-  "paywall_plan_trial_then": "7 days free, then {price} / {period}",
+  "paywall_plan_trial_then": "{days} days free, then {price} / {period}",
   "@paywall_plan_trial_then": {
     "placeholders": {
+      "days": {"type": "int"},
       "price": { "type": "String" },
       "period": { "type": "String" }
     }
   },
-  "paywall_contains_ads": "Contains ads",
   "insurance_add_policy": "Add insurance",
   "insurance_edit_policy": "Edit insurance",
   "insurance_delete_confirm": "Delete this policy?",
   "search_address_hint": "Search address",
   "nothing_found": "Nothing found",
-  "pick_place_hint": "Tap the map or a station, or search an address"
+  "pick_place_hint": "Tap the map or a station, or search an address",
+  "reminder_permission_title": "Get reminders on time",
+  "reminder_permission_body": "Allow notifications and alarms so we can remind you about this on the right day.",
+  "reminder_permission_allow": "Allow",
+  "reminder_permission_later": "Not now",
+  "subscription_disclosure": "{price} per {period}. Cancel anytime in Google Play Settings. Subscription renews automatically unless cancelled.",
+  "@subscription_disclosure": {"placeholders": {"price": {"type": "String"}, "period": {"type": "String"}}},
+  "paywall_plan_price": "{price} / {period}",
+  "@paywall_plan_price": {"placeholders": {"price": {"type": "String"}, "period": {"type": "String"}}},
+  "paywall_benefit_no_ads": "No ads on any screen",
+  "paywall_benefit_free_features": "All features stay free without it",
+  "paywall_benefit_support": "You support the app's development"
 }

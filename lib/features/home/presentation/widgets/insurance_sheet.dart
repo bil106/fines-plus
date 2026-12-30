@@ -16,6 +16,7 @@ import 'package:fines_plus/features/settings/presentation/cubit/settings_cubit.d
 import 'package:fines_plus/features/vehicle/presentation/cubit/car_cubit.dart';
 import 'package:core_utils/formatters/decimal_input_formatter.dart';
 import 'package:flutter/material.dart';
+import 'package:fines_plus/core/services/reminder_permissions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:fines_plus/core/helpers/date_utils.dart';
@@ -94,7 +95,7 @@ class InsuranceSheetState extends State<InsuranceSheet> {
     super.dispose();
   }
 
-  void save() {
+  Future<void> save() async {
     if (companyController.text.trim().isEmpty || validFrom == null || validTo == null) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(S.of(context).fill_date)));
       return;
@@ -113,6 +114,11 @@ class InsuranceSheetState extends State<InsuranceSheet> {
     );
 
     final cubit = context.read<MaintenanceCubit>();
+    // An expiry ahead means an expiry notification will be scheduled.
+    if (validTo!.isAfter(DateTime.now())) {
+      await ReminderPermissions.ensure(context);
+      if (!mounted) return;
+    }
     if (widget.record == null) {
       cubit.addInsuranceRecord(record);
     } else {

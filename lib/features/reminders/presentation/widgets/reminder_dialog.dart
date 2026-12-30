@@ -7,6 +7,7 @@ import 'package:design_system/widget/app_field_card.dart';
 import 'package:fines_plus/features/reminders/data/models/reminder_model.dart';
 import 'package:fines_plus/features/reminders/presentation/cubit/reminder_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:fines_plus/core/services/reminder_permissions.dart';
 
 /// Opens the "Нове нагадування"/"Редагувати нагадування" form in the same
 /// [AppBottomSheet] shell as the Паливо/ТО/Мийка/Тюнінг quick-add sheets,
@@ -93,6 +94,9 @@ class _ReminderFormState extends State<_ReminderForm> {
       plannedCategory: widget.reminder?.plannedCategory,
       ownerId: cubit.ownerId,
     );
+
+    await ReminderPermissions.ensure(context);
+    if (!mounted) return;
 
     try {
       if (widget.reminder == null) {

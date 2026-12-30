@@ -382,8 +382,7 @@
   "please_update": "Actualiza la app para seguir usándola.",
   "update": "Actualizar",
   "subscription": "Suscripción",
-  "subscription_subtitle": "Acceso completo al control de multas, mantenimiento y seguro",
-  "subscription_subtitle_no_fines": "Acceso completo al control de mantenimiento, seguro y gastos",
+  "subscription_subtitle": "Premium quita los anuncios de la aplicación",
   "store_unavailable": "Tienda no disponible",
   "click_again": "Toca de nuevo para salir",
   "enter_email": "Ingresa tu correo electrónico",
@@ -497,9 +496,10 @@
   "period_year": "año",
   "per_day_suffix": "/ día",
   "per_month_suffix": "/ mes",
-  "trial_disclosure_detailed": "Prueba gratis de 7 días, después {price} por {period}. Cancela cuando quieras, al menos 24 horas antes de que termine la prueba, en los ajustes de Google Play. La suscripción se renueva automáticamente si no la cancelas.",
+  "trial_disclosure_detailed": "Prueba gratis de {days} días, después {price} por {period}. Cancela cuando quieras, al menos 24 horas antes de que termine la prueba, en los ajustes de Google Play. La suscripción se renueva automáticamente si no la cancelas.",
   "@trial_disclosure_detailed": {
     "placeholders": {
+      "days": {"type": "int"},
       "price": {
         "type": "String"
       },
@@ -695,11 +695,7 @@
   "fuel_pump_scan_success_subtitle": "Precio, volumen y total completados",
   "fuel_save_badge_title": "¡Buen trabajo!",
   "fuel_save_badge_subtitle": "Repostaje guardado",
-  "paywall_headline": "Desbloquea todo el potencial de {brand}",
-  "paywall_feature_fines": "Consulta de multas",
-  "paywall_feature_scan": "Escanea el display del surtidor",
-  "paywall_feature_documents": "Documentos y recordatorios del seguro",
-  "paywall_feature_service": "Registro de mantenimiento y servicio",
+  "paywall_headline": "{brand} sin anuncios",
   "paywall_feature_no_ads": "Sin anuncios",
   "paywall_save_percent": "Ahorra {percent}%",
   "@paywall_save_percent": {
@@ -713,22 +709,30 @@
       "brand": { "type": "String" }
     }
   },
-  "paywall_feature_service_reminders": "Servicio, seguro y recordatorios",
-  "paywall_feature_fuel": "Control de combustible y gastos",
-  "paywall_feature_stats": "Estadísticas e informes",
   "paywall_per_week_suffix": "/ semana",
-  "paywall_plan_trial_then": "7 días gratis, luego {price} / {period}",
+  "paywall_plan_trial_then": "{days} días gratis, luego {price} / {period}",
   "@paywall_plan_trial_then": {
     "placeholders": {
+      "days": {"type": "int"},
       "price": { "type": "String" },
       "period": { "type": "String" }
     }
   },
-  "paywall_contains_ads": "Con anuncios",
   "insurance_add_policy": "Añadir seguro",
   "insurance_edit_policy": "Editar seguro",
   "insurance_delete_confirm": "¿Eliminar esta póliza?",
   "search_address_hint": "Buscar dirección",
   "nothing_found": "No se encontró nada",
-  "pick_place_hint": "Toca el mapa o un taller, o busca una dirección"
+  "pick_place_hint": "Toca el mapa o un taller, o busca una dirección",
+  "reminder_permission_title": "Recordatorios a tiempo",
+  "reminder_permission_body": "Permite las notificaciones y alarmas para que podamos recordártelo el día indicado.",
+  "reminder_permission_allow": "Permitir",
+  "reminder_permission_later": "Ahora no",
+  "subscription_disclosure": "{price} por {period}. Cancela cuando quieras en los ajustes de Google Play. La suscripción se renueva automáticamente si no la cancelas.",
+  "@subscription_disclosure": {"placeholders": {"price": {"type": "String"}, "period": {"type": "String"}}},
+  "paywall_plan_price": "{price} / {period}",
+  "@paywall_plan_price": {"placeholders": {"price": {"type": "String"}, "period": {"type": "String"}}},
+  "paywall_benefit_no_ads": "Ningún anuncio en ninguna pantalla",
+  "paywall_benefit_free_features": "Todas las funciones siguen siendo gratis",
+  "paywall_benefit_support": "Apoyas el desarrollo de la aplicación"
 }

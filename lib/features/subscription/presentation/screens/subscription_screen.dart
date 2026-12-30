@@ -8,6 +8,7 @@ import 'package:design_system/theme/app_brand_theme.dart';
 import 'package:design_system/theme/app_theme.dart';
 import 'package:fines_plus/app/router/home_screen_wrapper.dart';
 import 'package:fines_plus/env/env.dart';
+import 'package:fines_plus/features/subscription/domain/store_offer.dart';
 import 'package:fines_plus/core/config/app_config.dart';
 import 'package:fines_plus/core/theme/theme_config.dart';
 import 'package:fines_plus/features/subscription/domain/entities/subscription.dart';
@@ -43,7 +44,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
   bool _navigated = false;
   bool _productsLoading = true;
   bool _productsUnavailable = false;
-  final Map<String, ProductDetails> _productDetails = {};
+  final Map<String, StoreOffer> _offers = {};
 
   final List<Map<String, dynamic>> plans = [
     {
@@ -53,8 +54,6 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
       "periodKey": "period_3_months",
       "months": 3,
       "popular": false,
-      "adFree": false,
-      "hasTrial": true,
     },
     {
       "titleKey": "yearly_plan",
@@ -63,8 +62,6 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
       "periodKey": "period_year",
       "months": 12,
       "popular": true,
-      "adFree": true,
-      "hasTrial": true,
     },
   ];
 
@@ -95,12 +92,11 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
       }
       if (!mounted) return;
       setState(() {
-        _productDetails.clear();
-        for (final p in response.productDetails) {
-          _productDetails[p.id] = p;
-        }
+        _offers
+          ..clear()
+          ..addAll(StoreOffer.fromProducts(response.productDetails));
         _productsLoading = false;
-        _productsUnavailable = response.productDetails.isEmpty;
+        _productsUnavailable = _offers.isEmpty;
       });
     } catch (e, s) {
       FirebaseCrashlytics.instance.recordError(e, s, reason: 'loadProductPrices failed');
@@ -138,13 +134,14 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
 
   String _trialDisclosureText(BuildContext context) {
     final plan = plans[_selectedIndex];
-    final store = _productDetails[plan["productId"] as String];
+    final store = _offers[plan["productId"] as String];
     if (store == null) {
       return _productsLoading ? '' : S.of(context).store_unavailable;
     }
-    final price = store.price;
     final period = _localizedPeriod(context, plan["periodKey"] as String);
-    return S.of(context).trial_disclosure_detailed(price, period);
+    return store.trialDays > 0
+        ? S.of(context).trial_disclosure_detailed(store.trialDays, store.price, period)
+        : S.of(context).subscription_disclosure(store.price, period);
   }
 
   Future<void> _onPlanSelected(int index) async {
@@ -152,16 +149,18 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
   }
 
   String _trialLine(BuildContext context, Map<String, dynamic> plan) {
-    final store = _productDetails[plan["productId"] as String];
+    final store = _offers[plan["productId"] as String];
     if (store == null) return '';
     final period = _localizedPeriod(context, plan["periodKey"] as String);
-    return S.of(context).paywall_plan_trial_then(store.price, period);
+    return store.trialDays > 0
+        ? S.of(context).paywall_plan_trial_then(store.trialDays, store.price, period)
+        : S.of(context).paywall_plan_price(store.price, period);
   }
 
   /// Headline price of a card: the plan's price per week, in the store's
   /// currency, so the full amount doesn't scare off the user up front.
   String _weekPrice(Map<String, dynamic> plan) {
-    final store = _productDetails[plan["productId"] as String];
+    final store = _offers[plan["productId"] as String];
     if (store == null) return _productsLoading ? "…" : "—";
     final weeks = (plan["months"] as int) * 52 / 12;
     return NumberFormat.simpleCurrency(name: store.currencyCode).format(store.rawPrice / weeks);
@@ -190,7 +189,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
       features: [],
     );
     FirebaseCrashlytics.instance.log('calling PurchaseCubit.buy');
-    context.read<PurchaseCubit>().buy(plan);
+    context.read<PurchaseCubit>().buy(plan, product: _offers[plan.id]?.product);
   }
 
   void _handlePurchaseSuccess() {
@@ -222,11 +221,6 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
 
   static const double _sheetOverlap = 24;
 
-  /// Where the paywall is mandatory (store-billed Android release) back must
-  /// not exist: it opens the app without a subscription. Debug and the iOS
-  /// bypass keep it, matching how those builds skip the paywall elsewhere.
-  bool get _canDismiss => kDebugMode || defaultTargetPlatform == TargetPlatform.iOS || Env.iosBypassSubscription;
-
   /// Hue (degrees) of the teal paywall artwork; other brands rotate from it.
   static const double _artworkHue = 175;
 
@@ -234,12 +228,12 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
   /// per-month rate against the priciest per-month rate among the others.
   String? _saveLabel(BuildContext context, Map<String, dynamic> plan) {
     if (plan["popular"] != true) return null;
-    final store = _productDetails[plan["productId"] as String];
+    final store = _offers[plan["productId"] as String];
     if (store == null) return null;
     final perMonth = store.rawPrice / (plan["months"] as int);
     double? baseline;
     for (final other in plans) {
-      final otherStore = _productDetails[other["productId"] as String];
+      final otherStore = _offers[other["productId"] as String];
       if (identical(other, plan) || otherStore == null) continue;
       final otherPerMonth = otherStore.rawPrice / (other["months"] as int);
       if (baseline == null || otherPerMonth > baseline) baseline = otherPerMonth;
@@ -293,13 +287,9 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                     heroAsset: config.paywallHeroAsset,
                     brandName: config.brandName,
                     headline: S.of(context).paywall_headline(config.brandName),
-                    subtitle: config.finesCheckEnabled
-                        ? S.of(context).subscription_subtitle
-                        : S.of(context).subscription_subtitle_no_fines,
+                    subtitle: S.of(context).subscription_subtitle,
                     sheetOverlap: _sheetOverlap,
-                    leading: !_canDismiss
-                        ? null
-                        : widget.onBack != null
+                    leading: widget.onBack != null
                         ? AppBackButton(onPressed: widget.onBack)
                         : (ModalRoute.of(context)?.canPop == true ? const AppBackButton() : null),
                   ),
@@ -311,7 +301,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                       decoration: BoxDecoration(color: context.brandTheme.surfaceBg, borderRadius: sheetRadius),
                       child: Column(
                         children: [
-                          PaywallFeatureList(accent: accent, hueShift: hueShift, showFines: config.finesCheckEnabled),
+                          PaywallFeatureList(accent: accent, hueShift: hueShift),
                           AppSpacers.verticalLarge,
                           IntrinsicHeight(
                             child: Row(
@@ -326,7 +316,6 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                                       trialLine: _trialLine(context, plans[index]),
                                       isSelected: index == _selectedIndex,
                                       isPopular: plans[index]["popular"] == true,
-                                      adFree: plans[index]["adFree"] == true,
                                       saveLabel: _saveLabel(context, plans[index]),
                                       accent: accent,
                                       onTap: () => _onPlanSelected(index),
@@ -374,7 +363,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                             child: BlocBuilder<PurchaseCubit, PurchaseState>(
                               builder: (context, state) {
                                 final loading = state is PurchaseInProgress;
-                                final selectedProduct = _productDetails[plans[_selectedIndex]["productId"]];
+                                final selectedProduct = _offers[plans[_selectedIndex]["productId"]];
                                 final unavailable = _productsUnavailable || selectedProduct == null;
                                 final disabled = loading || _productsLoading || unavailable;
 
@@ -422,7 +411,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                             style: textTheme.black13W400.copyWith(fontSize: 11.5, color: AppColors.textSecondary),
                           ),
 
-                          if (!_productsLoading && _productDetails.length < plans.length)
+                          if (!_productsLoading && _offers.length < plans.length)
                             TextButton(
                               onPressed: context.watch<PurchaseCubit>().state is PurchaseInProgress
                                   ? null

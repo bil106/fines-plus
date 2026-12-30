@@ -2981,21 +2981,11 @@ class S {
     );
   }
 
-  /// `Full access to fines, maintenance and insurance tracking`
+  /// `Premium removes the ads from the app`
   String get subscription_subtitle {
     return Intl.message(
-      'Full access to fines, maintenance and insurance tracking',
+      'Premium removes the ads from the app',
       name: 'subscription_subtitle',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Full access to maintenance, insurance and expense tracking`
-  String get subscription_subtitle_no_fines {
-    return Intl.message(
-      'Full access to maintenance, insurance and expense tracking',
-      name: 'subscription_subtitle_no_fines',
       desc: '',
       args: [],
     );
@@ -3861,13 +3851,13 @@ class S {
     );
   }
 
-  /// `7-day free trial, then {price} per {period}. Cancel anytime, at least 24 hours before the trial ends, in Google Play Settings. Subscription renews automatically unless cancelled.`
-  String trial_disclosure_detailed(String price, String period) {
+  /// `{days}-day free trial, then {price} per {period}. Cancel anytime, at least 24 hours before the trial ends, in Google Play Settings. Subscription renews automatically unless cancelled.`
+  String trial_disclosure_detailed(int days, String price, String period) {
     return Intl.message(
-      '7-day free trial, then $price per $period. Cancel anytime, at least 24 hours before the trial ends, in Google Play Settings. Subscription renews automatically unless cancelled.',
+      '$days-day free trial, then $price per $period. Cancel anytime, at least 24 hours before the trial ends, in Google Play Settings. Subscription renews automatically unless cancelled.',
       name: 'trial_disclosure_detailed',
       desc: '',
-      args: [price, period],
+      args: [days, price, period],
     );
   }
 
@@ -4811,53 +4801,13 @@ class S {
     );
   }
 
-  /// `Unlock the full potential of {brand}`
+  /// `{brand} without ads`
   String paywall_headline(String brand) {
     return Intl.message(
-      'Unlock the full potential of $brand',
+      '$brand without ads',
       name: 'paywall_headline',
       desc: '',
       args: [brand],
-    );
-  }
-
-  /// `Fines check`
-  String get paywall_feature_fines {
-    return Intl.message(
-      'Fines check',
-      name: 'paywall_feature_fines',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Scan the fuel pump display`
-  String get paywall_feature_scan {
-    return Intl.message(
-      'Scan the fuel pump display',
-      name: 'paywall_feature_scan',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Documents and insurance reminders`
-  String get paywall_feature_documents {
-    return Intl.message(
-      'Documents and insurance reminders',
-      name: 'paywall_feature_documents',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Service and maintenance log`
-  String get paywall_feature_service {
-    return Intl.message(
-      'Service and maintenance log',
-      name: 'paywall_feature_service',
-      desc: '',
-      args: [],
     );
   }
 
@@ -4891,36 +4841,6 @@ class S {
     );
   }
 
-  /// `Service, insurance and reminders`
-  String get paywall_feature_service_reminders {
-    return Intl.message(
-      'Service, insurance and reminders',
-      name: 'paywall_feature_service_reminders',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Fuel and expense tracking`
-  String get paywall_feature_fuel {
-    return Intl.message(
-      'Fuel and expense tracking',
-      name: 'paywall_feature_fuel',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Statistics and reports`
-  String get paywall_feature_stats {
-    return Intl.message(
-      'Statistics and reports',
-      name: 'paywall_feature_stats',
-      desc: '',
-      args: [],
-    );
-  }
-
   /// `/ week`
   String get paywall_per_week_suffix {
     return Intl.message(
@@ -4931,23 +4851,13 @@ class S {
     );
   }
 
-  /// `7 days free, then {price} / {period}`
-  String paywall_plan_trial_then(String price, String period) {
+  /// `{days} days free, then {price} / {period}`
+  String paywall_plan_trial_then(int days, String price, String period) {
     return Intl.message(
-      '7 days free, then $price / $period',
+      '$days days free, then $price / $period',
       name: 'paywall_plan_trial_then',
       desc: '',
-      args: [price, period],
-    );
-  }
-
-  /// `Contains ads`
-  String get paywall_contains_ads {
-    return Intl.message(
-      'Contains ads',
-      name: 'paywall_contains_ads',
-      desc: '',
-      args: [],
+      args: [days, price, period],
     );
   }
 
@@ -5006,6 +4916,96 @@ class S {
     return Intl.message(
       'Tap the map or a station, or search an address',
       name: 'pick_place_hint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Get reminders on time`
+  String get reminder_permission_title {
+    return Intl.message(
+      'Get reminders on time',
+      name: 'reminder_permission_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Allow notifications and alarms so we can remind you about this on the right day.`
+  String get reminder_permission_body {
+    return Intl.message(
+      'Allow notifications and alarms so we can remind you about this on the right day.',
+      name: 'reminder_permission_body',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Allow`
+  String get reminder_permission_allow {
+    return Intl.message(
+      'Allow',
+      name: 'reminder_permission_allow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Not now`
+  String get reminder_permission_later {
+    return Intl.message(
+      'Not now',
+      name: 'reminder_permission_later',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{price} per {period}. Cancel anytime in Google Play Settings. Subscription renews automatically unless cancelled.`
+  String subscription_disclosure(String price, String period) {
+    return Intl.message(
+      '$price per $period. Cancel anytime in Google Play Settings. Subscription renews automatically unless cancelled.',
+      name: 'subscription_disclosure',
+      desc: '',
+      args: [price, period],
+    );
+  }
+
+  /// `{price} / {period}`
+  String paywall_plan_price(String price, String period) {
+    return Intl.message(
+      '$price / $period',
+      name: 'paywall_plan_price',
+      desc: '',
+      args: [price, period],
+    );
+  }
+
+  /// `No ads on any screen`
+  String get paywall_benefit_no_ads {
+    return Intl.message(
+      'No ads on any screen',
+      name: 'paywall_benefit_no_ads',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `All features stay free without it`
+  String get paywall_benefit_free_features {
+    return Intl.message(
+      'All features stay free without it',
+      name: 'paywall_benefit_free_features',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You support the app's development`
+  String get paywall_benefit_support {
+    return Intl.message(
+      'You support the app\'s development',
+      name: 'paywall_benefit_support',
       desc: '',
       args: [],
     );

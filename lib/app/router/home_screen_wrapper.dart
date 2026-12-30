@@ -27,6 +27,8 @@ import 'package:fines_plus/features/reminders/presentation/cubit/reminder_cubit.
 import 'package:fines_plus/features/reminders/presentation/screens/reminders_screen.dart';
 import 'package:fines_plus/features/maintenance/data/repository/schedule_firebase_repository.dart';
 import 'package:fines_plus/features/maintenance/presentation/cubit/maintenance_cubit.dart';
+import 'package:fines_plus/features/maintenance/presentation/cubit/maintenance_state.dart';
+import 'package:fines_plus/features/subscription/domain/premium_offer_policy.dart';
 import 'package:fines_plus/features/schedule/data/repository/schedule_repository.dart';
 import 'package:fines_plus/features/subscription/presentation/cubit/subscription_cubit.dart';
 import 'package:fines_plus/features/vehicle/data/repository/car_info_repository.dart';
@@ -46,7 +48,6 @@ import 'dart:io';
 
 import 'package:fines_plus/app/router/app_router.dart';
 import 'package:fines_plus/core/config/app_config.dart';
-import 'package:fines_plus/env/env.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
@@ -99,6 +100,7 @@ class HomeScreenWrapperState extends State<HomeScreenWrapper> {
   ReminderCubit? _reminderCubit;
   String? _reminderCarId;
   StreamSubscription<CarState>? _carSubscription;
+  final List<StreamSubscription<dynamic>> _valueSubscriptions = [];
 
   late final Map<HomePage, int> _pageIndexMap;
   DateTime? _lastPressedTime;
@@ -185,27 +187,52 @@ class HomeScreenWrapperState extends State<HomeScreenWrapper> {
       _docNumber = prefs.getString('docNumber') ?? '';
     });
 
-    final hasSubscription =
-        (kDebugMode || Env.iosBypassSubscription || Platform.isIOS)
-        ? true
-        : await context.read<RegistrationCubit>().checkSubscription();
-    if (!mounted) return;
+    _remindToCheckFinesOnceCarIsSet();
+    // After the frame: the pages and the reminders cubit don't exist before it.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _offerPremiumAfterFirstValue(PremiumOfferPolicy(prefs));
+    });
+  }
 
-    // Only the "subscription required" case needs to force a page change —
-    // jumping to home unconditionally here raced with the user's own
-    // navigation (e.g. tapping the settings gear right after launch, before
-    // this async check resolved) and snapped them back to Home mid-tap.
-    if (!hasSubscription) {
-      final index = _pageIndexMap[HomePage.subscription]!;
-      if (_pageController.hasClients) {
-        _pageController.jumpToPage(index);
+  /// Nothing is gated on a subscription. It is offered once, on the launch
+  /// after the first expense or reminder; Settings keeps a permanent entry.
+  Future<void> _offerPremiumAfterFirstValue(PremiumOfferPolicy policy) async {
+    // iOS purchases aren't offered yet.
+    if (Platform.isIOS) return;
+
+    if (!policy.isDue) {
+      final maintenanceCubit = context.read<MaintenanceCubit>();
+      if (_hasRecords(maintenanceCubit.state) || (_reminderCubit?.state.reminders.isNotEmpty ?? false)) {
+        await policy.markValueReached();
+        return;
       }
-      setState(() => _currentIndex = index);
+      _valueSubscriptions.addAll([
+        maintenanceCubit.stream.listen((state) {
+          if (_hasRecords(state)) policy.markValueReached();
+        }),
+        if (_reminderCubit != null)
+          _reminderCubit!.stream.listen((state) {
+            if (state.reminders.isNotEmpty) policy.markValueReached();
+          }),
+      ]);
       return;
     }
 
-    _remindToCheckFinesOnceCarIsSet();
+    final subscribed = await context.read<RegistrationCubit>().checkSubscription();
+    // Don't pull the user away if they've already gone somewhere else.
+    if (!mounted || subscribed || _currentIndex != _pageIndexMap[HomePage.home]) return;
+    if (ModalRoute.of(context)?.isCurrent != true) return;
+    await policy.markOffered();
+    if (mounted) openPage(HomePage.subscription);
   }
+
+  bool _hasRecords(MaintenanceState state) =>
+      state.fuelRecords.isNotEmpty ||
+      state.serviceRecords.isNotEmpty ||
+      state.insuranceRecords.isNotEmpty ||
+      state.tuningRecords.isNotEmpty ||
+      state.carWashRecords.isNotEmpty ||
+      state.otherRecords.isNotEmpty;
 
   /// The "check your fines" push waits until the user is fully set up -
   /// signed in, subscribed and with a plate entered - instead of firing at
@@ -300,6 +327,9 @@ class HomeScreenWrapperState extends State<HomeScreenWrapper> {
     garageCubit.close();
     _reminderCubit?.close();
     _carSubscription?.cancel();
+    for (final subscription in _valueSubscriptions) {
+      subscription.cancel();
+    }
     super.dispose();
   }
 

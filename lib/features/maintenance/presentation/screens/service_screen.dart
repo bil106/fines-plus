@@ -23,6 +23,7 @@ import 'package:fines_plus/features/settings/presentation/cubit/settings_cubit.d
 import 'package:fines_plus/features/settings/presentation/cubit/unit_stream.dart';
 import 'package:fines_plus/features/maintenance/presentation/mixins/location_prompt_mixin.dart';
 import 'package:flutter/material.dart';
+import 'package:fines_plus/core/services/reminder_permissions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fines_plus/core/config/app_config.dart';
 import 'package:geolocator/geolocator.dart';
@@ -560,6 +561,8 @@ class ServiceScreenState extends State<ServiceScreen>
     ReminderCubit reminderCubit,
   ) async {
     setState(() => _saving = true);
+    await ReminderPermissions.ensure(context);
+    if (!mounted) return;
     try {
       await reminderCubit.addPlannedServices(
         names: [for (final work in works) work.name.text.trim()],

@@ -81,8 +81,6 @@ class CarInfoCubit extends Cubit<CarInfoState> {
 
   Future<String?> _getFcmTokenSafely() async {
     try {
-      await FirebaseMessaging.instance.requestPermission(alert: true, badge: true, sound: true);
-
       if (Platform.isIOS) {
         final apnsToken = await FirebaseMessaging.instance.getAPNSToken();
         if (apnsToken == null) {

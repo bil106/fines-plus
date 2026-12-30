@@ -13,9 +13,7 @@ import 'package:fines_plus/core/theme/theme_config.dart';
 import 'package:fines_plus/features/registration/presentation/cubit/registration_cubit.dart';
 import 'package:fines_plus/features/registration/presentation/cubit/registration_state.dart';
 import 'package:fines_plus/features/registration/presentation/screens/garage_setup_screen.dart';
-import 'package:fines_plus/features/subscription/presentation/screens/subscription_screen.dart';
 import 'package:fines_plus/app/router/app_router.dart';
-import 'package:fines_plus/app/router/home_screen_wrapper.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -38,7 +36,6 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   late TextEditingController emailController;
   late TextEditingController passwordController;
   final GoogleSignIn _googleSignIn = GoogleSignIn.instance;
-  HomeScreenWrapperState? _wrapperState;
   bool _socialLoading = false;
   static Future<void>? _googleSignInInit;
 
@@ -58,67 +55,15 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
     });
   }
 
-  bool _isNewAccountAwaitingSubscription = false;
   bool _isNewAccountAwaitingGarageSetup = false;
 
-  bool _bypassPaywall(bool hasSubscription) =>
-      kDebugMode ||
-      defaultTargetPlatform == TargetPlatform.iOS ||
-      hasSubscription;
-
-  /// Subscription check + navigation into the app, for the "existing user
-  /// logs in" path only. New accounts go through [_startPostAuthFlow]
-  /// instead so Передплата/Мій гараж show in the right order.
-  Future<void> _continueToApp(BuildContext context) async {
-    final regCubit = context.read<RegistrationCubit>();
-    final hasSubscription = await regCubit.checkSubscription();
-    if (!context.mounted) return;
-
-    if (_bypassPaywall(hasSubscription)) {
-      context.router.replaceAll([HomeRouteWrapper()]);
-    } else {
-      context.router.replaceAll([
-        SubscriptionRoute(
-          debugMode: true,
-          onBack: () async {
-            await Future.delayed(const Duration(milliseconds: 150));
-
-            if (_wrapperState != null) {
-              _wrapperState!.openPage(HomePage.home);
-              return;
-            }
-
-            if (!mounted) return;
-            context.router.root.replaceAll([
-              HomeRouteWrapper(initialPage: HomePage.subscription),
-            ]);
-          },
-        ),
-      ]);
-    }
-  }
-
-  /// New-account onboarding order: Реєстрація -> Передплата (unless
-  /// bypassed) -> Мій гараж -> Home. Передплата is shown in-place (like
-  /// Мій гараж already was) rather than via router navigation, so its back
-  /// button can return here without losing this onboarding sequence.
-  Future<void> _startPostAuthFlow(
-    BuildContext context, {
-    required bool isNewAccount,
-  }) async {
-    if (!isNewAccount) {
-      await _continueToApp(context);
-      return;
-    }
-
-    final regCubit = context.read<RegistrationCubit>();
-    final hasSubscription = await regCubit.checkSubscription();
-    if (!mounted) return;
-
-    if (_bypassPaywall(hasSubscription)) {
+  /// New accounts set up Мій гараж first; Premium is offered later, once the
+  /// app has been useful (see PremiumOfferPolicy).
+  void _startPostAuthFlow(BuildContext context, {required bool isNewAccount}) {
+    if (isNewAccount) {
       setState(() => _isNewAccountAwaitingGarageSetup = true);
     } else {
-      setState(() => _isNewAccountAwaitingSubscription = true);
+      context.router.replaceAll([HomeRouteWrapper()]);
     }
   }
 
@@ -318,13 +263,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
 
     if (!mounted) return;
 
-    await _startPostAuthFlow(context, isNewAccount: isNewAccount);
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    _wrapperState ??= context.findAncestorStateOfType<HomeScreenWrapperState>();
+    _startPostAuthFlow(context, isNewAccount: isNewAccount);
   }
 
   @override
@@ -336,18 +275,6 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
 
   @override
   Widget build(BuildContext context) {
-    if (_isNewAccountAwaitingSubscription) {
-      return SubscriptionScreen(
-        onBack: () => setState(() {
-          _isNewAccountAwaitingSubscription = false;
-          _isNewAccountAwaitingGarageSetup = true;
-        }),
-        onPurchaseSuccess: () => setState(() {
-          _isNewAccountAwaitingSubscription = false;
-          _isNewAccountAwaitingGarageSetup = true;
-        }),
-      );
-    }
     if (_isNewAccountAwaitingGarageSetup) {
       return GarageSetupScreen(
         onDone: () => _finishNewAccountOnboarding(context),
@@ -384,8 +311,8 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 child: BlocConsumer<RegistrationCubit, RegistrationState>(
                   listenWhen: (previous, current) =>
                       !previous.isRegistered && current.isRegistered,
-                  listener: (context, state) async {
-                    await _startPostAuthFlow(
+                  listener: (context, state) {
+                    _startPostAuthFlow(
                       context,
                       isNewAccount: !state.isExistingUser,
                     );

@@ -125,16 +125,6 @@ class AppInitializer {
 
     // Firebase уже инициализирован в main.dart
 
-    // Must run before flutterLocalNotificationsPlugin.initialize() below: on
-    // iOS, FirebaseMessaging.requestPermission() (inside
-    // _initFirebaseMessagingToken) re-assigns itself as the
-    // UNUserNotificationCenter delegate, and whichever plugin claims that
-    // delegate LAST wins it. With this the other way around, every locally
-    // scheduled reminder still "fires" at the OS level but silently shows
-    // nothing while the app is in the foreground (FirebaseMessaging's
-    // delegate doesn't know how to present a flutter_local_notifications
-    // request) - notifications only ever appeared while the app was
-    // backgrounded, which doesn't go through the delegate at all.
     final prefs = await SharedPreferences.getInstance();
     final fcmToken = prefs.getString('fcm_token');
     if (fcmToken == null) {
@@ -145,9 +135,9 @@ class AppInitializer {
 
     const androidSettings = AndroidInitializationSettings('@mipmap/ic_launcher');
     const iosSettings = DarwinInitializationSettings(
-      requestAlertPermission: true,
-      requestBadgePermission: true,
-      requestSoundPermission: true,
+      requestAlertPermission: false,
+      requestBadgePermission: false,
+      requestSoundPermission: false,
     );
     const initSettings = InitializationSettings(android: androidSettings, iOS: iosSettings);
 
@@ -192,32 +182,7 @@ class AppInitializer {
           playSound: true,
         );
         await androidImpl.createNotificationChannel(channel);
-        final granted = await androidImpl.requestNotificationsPermission();
-        debugPrint('Android notifications permission granted: $granted');
-
-        // Reminders need to fire close to their actual due time — an
-        // inexact alarm can be deferred by the OS well past when it was
-        // scheduled for (observed: still not delivered a minute after the
-        // scheduled time on a fresh Android build). Exact alarms need this
-        // separate permission on Android 12+.
-        final canScheduleExact = await androidImpl.canScheduleExactNotifications();
-        if (canScheduleExact != true) {
-          final exactGranted = await androidImpl.requestExactAlarmsPermission();
-          debugPrint('Android exact alarms permission granted: $exactGranted');
-        }
       }
-    }
-
-    if (Platform.isIOS) {
-      // DarwinInitializationSettings above already triggers the system
-      // permission prompt, but never reports whether it was granted — unlike
-      // the Android block, a silent denial here means every zonedSchedule
-      // call below still "succeeds" (no exception) while never actually
-      // showing anything, which is indistinguishable from a scheduling bug.
-      final iosImpl = flutterLocalNotificationsPlugin
-          .resolvePlatformSpecificImplementation<IOSFlutterLocalNotificationsPlugin>();
-      final iosGranted = await iosImpl?.requestPermissions(alert: true, badge: true, sound: true);
-      debugPrint('iOS notifications permission granted: $iosGranted');
     }
 
     final config = await loadAppConfig(currentFlavor);
@@ -338,8 +303,6 @@ class AppInitializer {
 
   Future<void> _initFirebaseMessagingToken(SharedPreferences prefs) async {
     try {
-      await FirebaseMessaging.instance.requestPermission(alert: true, badge: true, sound: true);
-
       if (Platform.isIOS) {
         final apnsToken = await FirebaseMessaging.instance.getAPNSToken();
         if (apnsToken == null) {

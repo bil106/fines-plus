@@ -15,7 +15,6 @@ class PaywallPlanCard extends StatelessWidget {
   final String trialLine;
   final bool isSelected;
   final bool isPopular;
-  final bool adFree;
   final String? saveLabel;
   final Color accent;
   final VoidCallback onTap;
@@ -27,7 +26,6 @@ class PaywallPlanCard extends StatelessWidget {
     required this.trialLine,
     required this.isSelected,
     required this.isPopular,
-    required this.adFree,
     required this.accent,
     required this.onTap,
     this.saveLabel,
@@ -95,21 +93,16 @@ class PaywallPlanCard extends StatelessWidget {
                     style: textTheme.black13W400.copyWith(fontSize: 11, height: 1.3, color: AppColors.textSecondary),
                   ),
                   AppSpacers.verticalXSmall,
-                  adFree
-                      ? Row(
-                          children: [
-                            Icon(Icons.block, size: 14, color: accent),
-                            AppSpacers.horizontalSmall,
-                            Text(
-                              S.of(context).paywall_feature_no_ads,
-                              style: textTheme.black14bold.copyWith(fontSize: 12, fontWeight: FontWeight.w800, color: accent),
-                            ),
-                          ],
-                        )
-                      : Text(
-                          S.of(context).paywall_contains_ads,
-                          style: textTheme.black13W400.copyWith(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.catOther),
-                        ),
+                  Row(
+                    children: [
+                      Icon(Icons.block, size: 14, color: accent),
+                      AppSpacers.horizontalSmall,
+                      Text(
+                        S.of(context).paywall_feature_no_ads,
+                        style: textTheme.black14bold.copyWith(fontSize: 12, fontWeight: FontWeight.w800, color: accent),
+                      ),
+                    ],
+                  ),
                   if (saveLabel != null) ...[
                     AppSpacers.verticalSmall,
                     Container(
