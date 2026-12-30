@@ -487,28 +487,8 @@ class HomeScreenWrapperState extends State<HomeScreenWrapper> {
                 BlocProvider.value(
                   value: context.read<SubscriptionCubit>(),
                   child: SubscriptionScreen(
-                    onBack: () async {
-                      final wrapperState = context
-                          .findAncestorStateOfType<HomeScreenWrapperState>();
-                      if (wrapperState != null) {
-                        wrapperState.openPage(HomePage.home);
-                        return;
-                      }
-                      context.router.root.replaceAll([
-                        HomeRouteWrapper(initialPage: HomePage.home),
-                      ]);
-                    },
-                    onPurchaseSuccess: () {
-                      final wrapperState = context
-                          .findAncestorStateOfType<HomeScreenWrapperState>();
-                      if (wrapperState != null) {
-                        wrapperState.openPage(HomePage.garage);
-                        return;
-                      }
-                      context.router.root.replaceAll([
-                        HomeRouteWrapper(initialPage: HomePage.garage),
-                      ]);
-                    },
+                    onBack: () => openPage(HomePage.home),
+                    onPurchaseSuccess: () => openPage(HomePage.garage),
                   ),
                 ),
 
