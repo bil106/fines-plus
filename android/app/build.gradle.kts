@@ -64,9 +64,9 @@ android {
             applicationId = "com.carpapers.app"
             // Own version line: Play keeps a separate versionCode counter per
             // applicationId, and pubspec's version follows Fines+. Last upload
-            // in Play Console: 112 (1.0.13). Bump both before every new upload.
-            versionCode = 113
-            versionName = "1.0.14"
+            // in Play Console: 113 (1.0.14). Bump both before every new upload.
+            versionCode = 114
+            versionName = "1.0.15"
             resValue("string", "app_name", "CarPapers")
         }
         create("autodosje") {
