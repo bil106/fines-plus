@@ -1,3 +1,4 @@
+import 'package:fines_plus/core/services/analytics_events.dart';
 import 'dart:async';
 
 import 'package:fines_plus/features/subscription/data/repository/subscription_repository.dart';
@@ -19,8 +20,10 @@ class PurchaseCubit extends Cubit<PurchaseState> {
   }
 Future<void> buy(SubscriptionPlan plan, {ProductDetails? product}) async {
     if (_inProgress || isClosed) return;
+    AnalyticsEvents.purchaseStarted(plan.id);
     if (!enabled) {
       // Switched off remotely: say so instead of ignoring the tap.
+      AnalyticsEvents.purchaseFailed('disabled');
       emit(PurchaseError('store_unavailable'));
       return;
     }
@@ -36,6 +39,7 @@ Future<void> buy(SubscriptionPlan plan, {ProductDetails? product}) async {
       _inProgress = false;
 
       FirebaseCrashlytics.instance.recordError(e, s);
+      AnalyticsEvents.purchaseFailed('exception');
 
       if (!isClosed) {
         emit(PurchaseError(e.toString()));

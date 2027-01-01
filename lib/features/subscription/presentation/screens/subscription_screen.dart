@@ -1,3 +1,4 @@
+import 'package:fines_plus/core/services/analytics_events.dart';
 import 'package:design_system/widget/app_back_button.dart';
 import 'package:design_system/colors/app_colors.dart';
 import 'package:auto_route/auto_route.dart';
@@ -69,6 +70,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
   void initState() {
     super.initState();
     FirebaseCrashlytics.instance.setCustomKey('screen', 'SubscriptionScreen');
+    AnalyticsEvents.paywallViewed();
     _loadProductPrices();
   }
 

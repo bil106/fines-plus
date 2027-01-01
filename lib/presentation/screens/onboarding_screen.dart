@@ -1,3 +1,4 @@
+import 'package:fines_plus/core/services/analytics_events.dart';
 import 'package:design_system/widget/app_back_button.dart';
 
 import 'package:auto_route/auto_route.dart';
@@ -115,6 +116,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   void _onPressed(int pageIndex, int pageCount) {
     if (pageIndex == pageCount - 1) {
+      AnalyticsEvents.onboardingCompleted();
       context.router.push(RegistrationRoute());
     } else {
       pageController.nextPage(

@@ -1,3 +1,4 @@
+import 'package:fines_plus/core/services/analytics_events.dart';
 import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -128,6 +129,7 @@ bool _purchaseInProgress = false;
         selected = StoreOffer.fromProducts(response.productDetails)[plan.id]?.product;
         if (selected == null) {
           FirebaseCrashlytics.instance.log('Product not found: ${plan.id}, errors: ${response.error}');
+          AnalyticsEvents.purchaseFailed('store_unavailable');
           _safeAdd(PurchaseEvent.error('store_unavailable'));
           return;
         }
@@ -138,6 +140,7 @@ bool _purchaseInProgress = false;
       );
       if (!success) {
         FirebaseCrashlytics.instance.log('buyNonConsumable returned false for ${plan.id}');
+        AnalyticsEvents.purchaseFailed('launch_failed');
         _safeAdd(PurchaseEvent.error('launch_failed'));
       }
     } catch (e, s) {
@@ -180,11 +183,13 @@ bool _purchaseInProgress = false;
           // Pending purchase blocks new billing flows — surface it as a soft error
           // so the UI resets and the user can try again when payment clears.
           FirebaseCrashlytics.instance.log('Purchase pending: ${p.productID}');
+          AnalyticsEvents.purchaseFailed('pending');
           _safeAdd(PurchaseEvent.error('pending'));
           continue;
         }
 
         if (p.status == PurchaseStatus.error) {
+          AnalyticsEvents.purchaseFailed('store_error');
           _safeAdd(PurchaseEvent.error(p.error?.message));
           await _completePurchaseSafely(p);
           continue;
@@ -193,6 +198,7 @@ bool _purchaseInProgress = false;
         if (p.status == PurchaseStatus.canceled) {
           // Must emit an event so PurchaseCubit resets _inProgress and the
           // buy button becomes tappable again.
+          AnalyticsEvents.purchaseFailed('canceled');
           _safeAdd(PurchaseEvent.error('canceled'));
           await _completePurchaseSafely(p);
           continue;
@@ -202,6 +208,10 @@ bool _purchaseInProgress = false;
           final user = _auth.currentUser;
           if (user != null) {
             await _handleSuccess(p, user.uid);
+            // A restore is not a sale.
+            if (p.status == PurchaseStatus.purchased) {
+              AnalyticsEvents.purchaseSucceeded(p.productID);
+            }
             _safeAdd(PurchaseEvent.success());
           }
           await _completePurchaseSafely(p);
@@ -210,6 +220,7 @@ bool _purchaseInProgress = false;
         // Left uncompleted on purpose: [_syncActiveSubscription] retries on
         // the next launch, and Play refunds a purchase nobody acknowledged.
         FirebaseCrashlytics.instance.recordError(e, s);
+        AnalyticsEvents.purchaseFailed('processing_error');
         _safeAdd(PurchaseEvent.error(e.toString()));
       }
     }

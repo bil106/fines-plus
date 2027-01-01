@@ -1,3 +1,4 @@
+import 'package:fines_plus/core/services/analytics_events.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:fines_plus/features/expenses/data/models/expense.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -35,6 +36,7 @@ Future<DocumentReference> addExpense({required String carNumber, required Expens
     data['ownerId'] = FirebaseAuth.instance.currentUser!.uid; 
 
     final docRef = await col.add(data);
+    AnalyticsEvents.firstExpenseAdded();
 
     debugPrint('Expense saved to Firestore:');
     debugPrint('Car: $carNumber');

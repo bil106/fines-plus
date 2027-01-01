@@ -1,3 +1,4 @@
+import 'package:fines_plus/core/services/analytics_events.dart';
 import 'dart:async';
 
 import 'package:fines_plus/features/vehicle/data/datasources/car_photo_uploader.dart';
@@ -83,6 +84,7 @@ class GarageCubit extends Cubit<GarageState> {
       photoUrl: photoUrl,
       mileage: mileage,
     );
+    AnalyticsEvents.vehicleAdded();
     await carCubit.switchActiveCar(car);
 
     if (photoPath.isEmpty) return;

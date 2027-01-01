@@ -1,3 +1,4 @@
+import 'package:fines_plus/core/services/analytics_events.dart';
 import 'dart:convert';
 import 'dart:math';
 import 'package:crypto/crypto.dart';
@@ -259,6 +260,10 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
         "subscriptionEndDate": null,
         "trialInfo": null,
       });
+      // "google.com" -> "google".
+      AnalyticsEvents.registrationCompleted(
+        user.providerData.isEmpty ? 'social' : user.providerData.first.providerId.split('.').first,
+      );
     }
 
     if (!mounted) return;

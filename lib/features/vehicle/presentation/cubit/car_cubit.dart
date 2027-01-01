@@ -1,3 +1,4 @@
+import 'package:fines_plus/core/services/analytics_events.dart';
 import 'package:core_localization/generated/l10n.dart';
 import 'package:fines_plus/core/extensions/safe_prefs.dart';
 import 'package:fines_plus/core/config/app_config.dart';
@@ -82,6 +83,8 @@ class CarCubit extends Cubit<CarState> {
     }
 
     await local.saveCarNumber(trimmed);
+    // Typed plates are saved per keystroke: only a complete one counts.
+    if (config.plateMarket.isValid(trimmed)) AnalyticsEvents.vehicleAdded();
     emit(state.copyWith(carNumber: trimmed));
   }
 
@@ -94,7 +97,10 @@ class CarCubit extends Cubit<CarState> {
   /// Make/model/photo aren't part of [CarState] (nothing else in the app reads
   /// them off the active car) — they're written straight to the active
   /// car's Firestore doc, same place the garage list reads them back from.
-  Future<void> setMake(String make) => local.saveMake(make);
+  Future<void> setMake(String make) async {
+    await local.saveMake(make);
+    if (make.isNotEmpty) AnalyticsEvents.vehicleAdded();
+  }
 
   Future<void> setModel(String model) => local.saveModel(model);
 

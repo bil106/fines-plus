@@ -1,3 +1,4 @@
+import 'package:fines_plus/core/services/analytics_events.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:core_localization/generated/l10n.dart';
 import 'package:fines_plus/env/env.dart';
@@ -33,6 +34,7 @@ class RegistrationCubit extends Cubit<RegistrationState> {
           'isSubscribed': false,
         });
 
+        AnalyticsEvents.registrationCompleted('email');
         emit(state.copyWith(isLoading: false, isRegistered: true));
       }
     } on FirebaseAuthException catch (e) {

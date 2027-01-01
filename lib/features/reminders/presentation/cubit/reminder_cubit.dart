@@ -1,3 +1,4 @@
+import 'package:fines_plus/core/services/analytics_events.dart';
 import 'dart:async';
 
 import 'package:core_localization/generated/l10n.dart';
@@ -178,6 +179,7 @@ class ReminderCubit extends Cubit<ReminderState> {
   Future<void> addReminder(ReminderModel reminder) async {
     final updated = [...state.reminders, reminder];
     await repository.add(carNumber, reminder);
+    AnalyticsEvents.firstReminderCreated();
     _emitReminders(updated);
 
     try {
